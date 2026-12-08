@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iCarely | Clinic appointments and queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="splash.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="home">
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Loading iCarely" data-node-id="28:336" hidden>
+    <div id="splash-stage" class="splash-stage">
+      <div class="splash-layer splash-l1" data-node-id="28:338">
+        <div class="splash-inset">
+          <img alt="" src="assets/splash/615b7.svg">
+        </div>
+      </div>
+      <div class="splash-layer splash-l2" data-node-id="28:339">
+        <img alt="" src="assets/splash/63cec.svg">
+      </div>
+      <div class="splash-layer splash-flex splash-l3" data-node-id="28:340">
+        <div class="splash-flip">
+          <div class="splash-box">
+            <img alt="" src="assets/splash/0be64.svg">
+          </div>
+        </div>
+      </div>
+      <div class="splash-layer splash-flex splash-l4" data-node-id="28:341">
+        <div class="splash-flip">
+          <div class="splash-box">
+            <img alt="" src="assets/splash/fc864.svg">
+          </div>
+        </div>
+      </div>
+      <div class="splash-layer splash-flex splash-l5" data-node-id="28:342">
+        <div class="splash-flip">
+          <div class="splash-box">
+            <img alt="" src="assets/splash/72770.svg">
+          </div>
+        </div>
+      </div>
+      <div class="splash-layer splash-flex splash-l6" data-node-id="28:343">
+        <div class="splash-flip">
+          <div class="splash-box">
+            <img alt="" src="assets/splash/e608b.svg">
+          </div>
+        </div>
+      </div>
+      <div class="splash-layer splash-l7" data-node-id="28:344">
+        <div class="splash-inset">
+          <img alt="" src="assets/splash/480be.svg">
+        </div>
+      </div>
+      <div class="splash-layer splash-l8" data-node-id="28:345">
+        <div class="splash-inset">
+          <img alt="" src="assets/splash/f82a9.svg">
+        </div>
+      </div>
+      <div class="splash-layer splash-l9" data-node-id="28:346">
+        <div class="splash-inset">
+          <img alt="" src="assets/splash/f6239.svg">
+        </div>
+      </div>
+      <div class="splash-layer splash-flex splash-l10" data-node-id="28:347">
+        <div class="splash-flip">
+          <div class="splash-box">
+            <div class="splash-inset">
+              <img alt="" src="assets/splash/c7812.svg">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="splash-layer splash-logo" data-node-id="28:349" aria-label="iCarely">
+        <img class="splash-logo-piece splash-logo-top" alt="" src="assets/splash/topdarkblue-logo.svg">
+        <img class="splash-logo-piece splash-logo-bottom" alt="" src="assets/splash/bottomlightblue-logo.svg">
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var splash = document.getElementById('splash-screen');
+      var stage = document.getElementById('splash-stage');
+      if (!splash || !stage) return;
+
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var navType = navEntry ? navEntry.type : 'navigate';
+      var isMainUrl = (location.pathname.endsWith('/') || /\/index\.html?$/i.test(location.pathname)) && !location.hash;
+      var isSameOriginNav = false;
+      if (navType === 'navigate' && document.referrer) {
+        try {
+          isSameOriginNav = new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+      }
+
+      var shouldShowSplash = isMainUrl && (navType === 'reload' || (navType === 'navigate' && !isSameOriginNav));
+      if (!shouldShowSplash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function fitStage() {
+        stage.style.setProperty('--splash-scale', String(Math.max(window.innerWidth / 3840, window.innerHeight / 2160)));
+      }
+      fitStage();
+      window.addEventListener('resize', fitStage);
+      document.body.classList.add('splash-active');
+      splash.hidden = false;
+    })();
+  </script>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home" aria-current="page">
+        <img src="assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="pages/doctors.html">Find a Doctor</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li class="account"><a href="pages/login.html">Sign In</a></li>
+      </ul>
+      <a class="booking" href="pages/book.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Curved Card -->
+    <section class="card-section hero-card" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" data-hero-anim>Outpatient care,<br><em>calmly queued.</em></h1>
+        <p data-hero-anim>Book session-based appointments, check in at reception, and follow your live queue position and wait time in one clinic system.</p>
+        <div class="hero-actions" data-hero-anim>
+          <a class="btn btn-dark" href="pages/book.html">Book Appointment</a>
+          <a class="btn btn-glass" href="pages/doctors.html">Find a Doctor</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <img class="hero-emblem" data-hero-card src="assets/icarely-symbol.svg" alt="">
+      </div>
+    </section>
+
+    <!-- 2. Connected Clinic System Curved Card -->
+    <section class="card-section flow-card" id="about" aria-labelledby="flow-title" data-reveal>
+      <div class="section-header">
+        <h2 id="flow-title">One Unified Clinic Flow</h2>
+        <p>iCarely connects every stage of an outpatient visit—from session scheduling to check-in tickets, clinical records, billing, and stock tracking.</p>
+      </div>
+
+      <div class="hub-diagram">
+        <div class="hub-center" aria-hidden="true">
+          <img src="assets/icarely-symbol.svg" alt="">
+        </div>
+
+        <div class="hub-nodes">
+          <article class="hub-node" data-stagger>
+            <div class="hub-node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Booking</h3>
+            <p>Session caps prevent overbooking and duplicates.</p>
+          </article>
+
+          <article class="hub-node" data-stagger>
+            <div class="hub-node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/></svg>
+            </div>
+            <h3>Queueing</h3>
+            <p>Tickets issued at check-in reset cleanly per session.</p>
+          </article>
+
+          <article class="hub-node" data-stagger>
+            <div class="hub-node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+            </div>
+            <h3>Clinical</h3>
+            <p>Vitals, allergies, prescriptions, and lab requests.</p>
+          </article>
+
+          <article class="hub-node" data-stagger>
+            <div class="hub-node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+            </div>
+            <h3>Billing</h3>
+            <p>Locked item prices with Cash, GCash, or Card.</p>
+          </article>
+
+          <article class="hub-node" data-stagger>
+            <div class="hub-node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            </div>
+            <h3>Inventory</h3>
+            <p>Automatic stock-out ledger on billed supplies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bento Features Curved Card -->
+    <section class="card-section bento-card" id="services" aria-labelledby="bento-title" data-reveal>
+      <div class="section-header">
+        <h2 id="bento-title">Built for Predictable Clinic Visits</h2>
+        <p>Every tool is structured around how a real outpatient clinic runs—keeping reception calm, doctors informed, and patients updated.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-item bento-item--one" data-stagger>
+          <div class="bento-copy">
+            <h3>Session-Based Scheduling</h3>
+            <p>Doctors define daily sessions with strict capacity limits so slots never overbook or collide.</p>
+          </div>
+          <div class="bento-preview" aria-hidden="true">
+            <div class="preview-row">
+              <span>09:00 – 12:00</span>
+              <span class="slot-tag">11 / 15 booked</span>
+            </div>
+            <div class="preview-row">
+              <span>13:30 – 17:00</span>
+              <span class="slot-tag">6 / 12 booked</span>
+            </div>
+            <div class="preview-row">
+              <span>Duplicate Guard</span>
+              <strong>Active</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-item bento-item--two" data-stagger>
+          <div class="bento-copy">
+            <h3>Live Queue Wait Estimates</h3>
+            <p>Wait times update automatically from your queue position and the doctor’s average consultation pace.</p>
+          </div>
+          <div class="bento-preview" aria-hidden="true">
+            <div class="preview-row">
+              <span>Queue #08 · Waiting</span>
+              <strong>~30 mins</strong>
+            </div>
+            <div class="mini-bars">
+              <span style="height: 36%"></span>
+              <span style="height: 54%"></span>
+              <span style="height: 76%"></span>
+              <span style="height: 62%"></span>
+              <span style="height: 92%"></span>
+              <span style="height: 48%"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-item bento-item--three" data-stagger>
+          <div class="bento-copy">
+            <h3>Connected Visit Records</h3>
+            <p>Consultations link vitals, patient allergies, prescriptions, lab orders, and checkout bills in one place.</p>
+          </div>
+          <div class="bento-preview" aria-hidden="true">
+            <div class="preview-row">
+              <span>Allergy Check</span>
+              <strong>Verified</strong>
+            </div>
+            <div class="preview-row">
+              <span>Prescription</span>
+              <strong>2 Medicines</strong>
+            </div>
+            <div class="preview-row">
+              <span>Lab Request</span>
+              <span class="slot-tag">Completed</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Clinic Metrics Curved Card -->
+    <section class="card-section metrics-card" aria-label="Clinic system highlights" data-reveal>
+      <div class="metrics-grid">
+        <article class="metric-item" data-stagger>
+          <div class="metric-value">15 min</div>
+          <div class="metric-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Adaptive Consultation Pacing</h3>
+          <p>Estimated wait times scale transparently using each doctor session’s average consultation minutes.</p>
+        </article>
+
+        <article class="metric-item" data-stagger>
+          <div class="metric-value">100%</div>
+          <div class="metric-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>Zero Double-Booking</h3>
+          <p>Composite session rules guarantee one active booking per patient per doctor session and strict max capacity.</p>
+        </article>
+
+        <article class="metric-item" data-stagger>
+          <div class="metric-value">RA 10173</div>
+          <div class="metric-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+          </div>
+          <h3>Audit-Logged Privacy</h3>
+          <p>Every clinical, appointment, and billing update is recorded in the activity log for Data Privacy Act compliance.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. FAQ + CTA Curved Card -->
+    <section class="card-section faq-card" id="faq" aria-labelledby="faq-title" data-reveal>
+      <div class="section-header">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Quick answers about booking slots, walk-in check-ins, and how clinic queue tickets work.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I receive a queue ticket?</summary>
+          <p>Queue tickets are issued strictly upon physical check-in at reception. Once checked in, you receive the next sequential number for your doctor’s session.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can walk-in patients still visit without an account?</summary>
+          <p>Yes. Receptionists can register walk-in patients directly at the desk without requiring an online login account and add them to an available session queue.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is my estimated waiting time calculated?</summary>
+          <p>Wait time is computed from your live queue position minus one, multiplied by the doctor’s average consultation minutes for that session.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I book more than one slot in the same session?</summary>
+          <p>No. To keep clinic sessions fair and accurate, iCarely prevents duplicate active bookings by the same patient within the same doctor session.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What payment methods are supported at checkout?</summary>
+          <p>Itemized bills support Cash, GCash, and Card payments, including senior citizen or PWD discounts and partial payments with reference tracking.</p>
+        </details>
+      </div>
+
+      <div class="cta-strip" data-stagger>
+        <div>
+          <h3>Ready to visit the clinic?</h3>
+          <p>Sign in with one shared portal for patients, receptionists, doctors, and administrators.</p>
+        </div>
+        <a class="btn btn-light" href="#contact">Contact Reception</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Deep-Navy Curved Footer Card -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-card" data-reveal>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="#home">
+            <img src="assets/icarely-symbol.svg" alt="" width="30" height="30">
+            <span>iCarely</span>
+          </a>
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="pages/book.html">Book Appointment</a></li>
+            <li><a href="pages/doctors.html">Find a Doctor</a></li>
+            <li><a href="#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="pages/login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 iCarely Outpatient Clinic System.</span>
+        <span>Data Privacy Act of 2012 (RA 10173) Compliant</span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

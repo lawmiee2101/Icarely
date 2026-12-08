@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1469.5" height="2174" viewBox="0 0 1469.5 2174" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-83" y="-83" width="1635.5" height="2340"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(41.5px);clip-path:url(#bgblur_0_0_9_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rectangle 3" data-figma-bg-blur-radius="83">
+<use xlink:href="#stroke0_0_9" fill="url(#paint0_linear_0_9)" fill-opacity="0.7"/>
+<mask id="stroke1_0_9" fill="white">
+<use xlink:href="#stroke0_0_9"/>
+</mask>
+<path d="M1194.5 0C1346.38 0 1469.5 123.122 1469.5 275V1874C1469.5 2039.69 1335.19 2174 1169.5 2174H995.389C945.581 2174 896.556 2161.6 852.739 2137.92L157.351 1762.05C60.4113 1709.65 0 1608.33 0 1498.13V1278.5C0 1112.81 134.315 978.5 300 978.5H641C806.685 978.5 941 844.185 941 678.5V267.256C941 124.939 1052.38 7.51362 1194.5 0Z" stroke-width="18" stroke="url(#paint1_linear_0_9)" stroke-opacity="0.6" mask="url(#stroke1_0_9)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_9_clip_path" transform="translate(83 83)"><path d="M941 267.256C941 124.939 1052.38 7.51362 1194.5 0C1346.38 0 1469.5 123.122 1469.5 275V1874C1469.5 2039.69 1335.19 2174 1169.5 2174H995.389C945.581 2174 896.556 2161.6 852.739 2137.92L157.351 1762.05C60.4113 1709.65 0 1608.33 0 1498.13V1278.5C0 1112.81 134.315 978.5 300 978.5H641C806.685 978.5 941 844.185 941 678.5V267.256Z"/>
+</clipPath><linearGradient id="paint0_linear_0_9" x1="1088" y1="189.902" x2="28.5001" y2="2020" gradientUnits="userSpaceOnUse">
+<stop stop-color="#739ECE"/>
+<stop offset="0.281306" stop-color="#496BA2"/>
+<stop offset="0.9997" stop-color="#FFF9C8" stop-opacity="0.09"/>
+<stop offset="0.9998" stop-color="#D6F4FF"/>
+<stop offset="0.9999" stop-color="#739ECE"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_9" x1="-446.5" y1="381.5" x2="1443.5" y2="607.5" gradientUnits="userSpaceOnUse">
+<stop offset="0.1461" stop-color="#6DA8FF"/>
+<stop offset="1" stop-color="#FFD233" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_9" d="M941 267.256C941 124.939 1052.38 7.51362 1194.5 0C1346.38 0 1469.5 123.122 1469.5 275V1874C1469.5 2039.69 1335.19 2174 1169.5 2174H995.389C945.581 2174 896.556 2161.6 852.74 2137.92L157.351 1762.05C60.4113 1709.65 0 1608.33 0 1498.13V1278.5C0 1112.81 134.315 978.5 300 978.5H641C806.685 978.5 941 844.185 941 678.5V267.256Z"/>
+</defs>
+</svg>

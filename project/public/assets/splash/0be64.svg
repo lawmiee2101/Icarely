@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1356" height="905" viewBox="0 0 1356 905" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-25" y="-25" width="1406" height="955"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(12.5px);clip-path:url(#bgblur_0_0_12_clip_path);height:100%;width:100%"></div></foreignObject><g id="Vector 5" data-figma-bg-blur-radius="25">
+<use xlink:href="#stroke0_0_12" fill="url(#paint0_linear_0_12)" fill-opacity="0.7"/>
+<mask id="stroke1_0_12" fill="white">
+<use xlink:href="#stroke0_0_12"/>
+</mask>
+<path d="M1356 288.034V682.911C1356 805.568 1256.57 905 1133.91 905H1097.26C994.844 905 911.822 821.979 911.822 719.566C911.822 649.926 855.368 593.471 785.727 593.471H446.524H296.312C132.663 593.471 1.403e-05 460.808 0 297.159C-1.40701e-05 133.043 133.043 2.5112e-05 297.159 1.04816e-05L414.736 0H1067.97C1227.04 0 1356 128.957 1356 288.034Z" stroke-width="20" stroke="url(#paint1_linear_0_12)" stroke-opacity="0.6" mask="url(#stroke1_0_12)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_12_clip_path" transform="translate(25 25)"><path d="M1356 682.911V288.034C1356 128.957 1227.04 0 1067.97 0H414.736L297.159 1.04816e-05C133.043 2.5112e-05 -1.40701e-05 133.043 0 297.159C1.403e-05 460.808 132.663 593.471 296.312 593.471H446.524H785.727C855.368 593.471 911.822 649.926 911.822 719.566C911.822 821.979 994.844 905 1097.26 905H1133.91C1256.57 905 1356 805.568 1356 682.911Z"/>
+</clipPath><linearGradient id="paint0_linear_0_12" x1="129.285" y1="283.683" x2="1305.75" y2="488.956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E7ECFF"/>
+<stop offset="0.408231" stop-color="#008DFF"/>
+<stop offset="1" stop-color="#001970"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_12" x1="-188.167" y1="-43.5095" x2="910.271" y2="692.274" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7660FF"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_12" d="M1356 682.911V288.034C1356 128.957 1227.04 0 1067.97 0H414.736L297.159 1.04816e-05C133.043 2.5112e-05 -1.40701e-05 133.043 0 297.159C1.403e-05 460.808 132.663 593.471 296.312 593.471H446.524H785.727C855.368 593.471 911.822 649.926 911.822 719.566C911.822 821.979 994.844 905 1097.26 905H1133.91C1256.57 905 1356 805.568 1356 682.911Z"/>
+</defs>
+</svg>

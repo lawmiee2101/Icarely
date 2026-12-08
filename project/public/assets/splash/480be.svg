@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1708.85" height="1708.78" viewBox="0 0 1708.85 1708.78" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-120" y="-120" width="1948.85" height="1948.78"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(60px);clip-path:url(#bgblur_0_0_8_clip_path);height:100%;width:100%"></div></foreignObject><g id="Star 1" data-figma-bg-blur-radius="120">
+<use xlink:href="#stroke0_0_8" fill="url(#paint0_linear_0_8)" fill-opacity="0.7"/>
+<mask id="stroke1_0_8" fill="white">
+<use xlink:href="#stroke0_0_8"/>
+</mask>
+<path d="M277.756 554.704V554.704C-92.5855 582.874 -92.5855 1125.91 277.756 1154.08V1154.08C425.759 1165.34 543.381 1282.96 554.646 1430.96V1430.96C582.842 1801.39 1126.01 1801.39 1154.21 1430.96V1430.96C1165.47 1282.96 1283.09 1165.34 1431.1 1154.08V1154.08C1801.44 1125.91 1801.44 582.874 1431.1 554.704V554.704C1283.09 543.446 1165.47 425.826 1154.21 277.823V277.823C1126.01 -92.6078 582.842 -92.6075 554.646 277.824V277.824C543.381 425.826 425.759 543.446 277.756 554.704Z" stroke-width="18" stroke="url(#paint1_linear_0_8)" stroke-opacity="0.6" mask="url(#stroke1_0_8)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_8_clip_path" transform="translate(120 120)"><path d="M554.646 277.824C582.842 -92.6075 1126.01 -92.6078 1154.21 277.823V277.823C1165.47 425.826 1283.09 543.446 1431.1 554.704V554.704C1801.44 582.874 1801.44 1125.91 1431.1 1154.08V1154.08C1283.09 1165.34 1165.47 1282.96 1154.21 1430.96V1430.96C1126.01 1801.39 582.842 1801.39 554.646 1430.96V1430.96C543.381 1282.96 425.759 1165.34 277.756 1154.08V1154.08C-92.5855 1125.91 -92.5855 582.874 277.756 554.704V554.704C425.759 543.446 543.381 425.826 554.646 277.824V277.824Z"/>
+</clipPath><linearGradient id="paint0_linear_0_8" x1="853.925" y1="58.3904" x2="853.925" y2="1834.89" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.634329" stop-color="#739ECE"/>
+<stop offset="1" stop-color="#04D2FF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_8" x1="1124.93" y1="92.891" x2="1510.93" y2="1213.39" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_8" d="M554.646 277.823C582.842 -92.6074 1126.01 -92.6079 1154.21 277.823V277.823C1165.47 425.826 1283.09 543.446 1431.1 554.704V554.704C1801.44 582.875 1801.44 1125.91 1431.1 1154.08V1154.08C1283.09 1165.34 1165.47 1282.96 1154.21 1430.96V1430.96C1126.01 1801.39 582.842 1801.39 554.646 1430.96V1430.96C543.381 1282.96 425.759 1165.34 277.756 1154.08V1154.08C-92.5854 1125.91 -92.5854 582.875 277.756 554.704V554.704C425.76 543.446 543.381 425.826 554.646 277.823V277.823Z"/>
+</defs>
+</svg>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Appointment | iCarely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="pages.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="doctors.html">Find a Doctor</a></li>
+        <li><a href="../index.html#contact">Contact Us</a></li>
+        <li class="account"><a href="login.html">Sign In</a></li>
+      </ul>
+      <a class="booking" href="book.html" aria-current="page">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero + Step Overview Curved Card -->
+    <section class="card-section page-hero" aria-labelledby="book-title">
+      <div class="page-hero-head">
+        <h1 id="book-title" data-hero-anim>Book your<br><em>clinic session.</em></h1>
+        <p data-hero-anim>Reserve an available doctor session with no overbooking. Your queue ticket is issued as soon as you check in at reception.</p>
+      </div>
+
+      <div class="step-strip" data-hero-anim>
+        <div class="step-pill">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Choose a session</strong>
+            <span>Pick a doctor &amp; open slot</span>
+          </div>
+        </div>
+        <div class="step-pill">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Patient details</strong>
+            <span>Include allergies for safety</span>
+          </div>
+        </div>
+        <div class="step-pill">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Check in on arrival</strong>
+            <span>Receive your live queue no.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Booking Form Curved Card -->
+    <section class="card-section" aria-labelledby="booking-form-heading" data-reveal>
+      <div id="booking-layout" class="booking-layout">
+        <form id="booking-form" class="booking-form">
+          <div class="form-block">
+            <h2 id="booking-form-heading">Select Doctor &amp; Session</h2>
+            <div class="field">
+              <label for="doctor-select">Doctor</label>
+              <select id="doctor-select" name="doctor_id" required></select>
+            </div>
+            <div id="session-picker" class="session-picker" role="group" aria-label="Available sessions"></div>
+          </div>
+
+          <div class="form-block">
+            <h2>Patient Details</h2>
+            <div class="field-grid">
+              <div class="field is-full">
+                <label for="patient-name">Full Name</label>
+                <input id="patient-name" name="full_name" type="text" placeholder="Juan Dela Cruz" required>
+              </div>
+              <div class="field">
+                <label for="patient-birth">Date of Birth</label>
+                <input id="patient-birth" name="birth_date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="patient-sex">Sex</label>
+                <select id="patient-sex" name="sex" required>
+                  <option value="">Select</option>
+                  <option value="F">Female (F)</option>
+                  <option value="M">Male (M)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="patient-contact">Contact Number</label>
+                <input id="patient-contact" name="contact_no" type="tel" placeholder="0917-000-0000" maxlength="15" required>
+              </div>
+              <div class="field">
+                <label for="patient-address">Address</label>
+                <input id="patient-address" name="address" type="text" placeholder="Street, Barangay, City">
+              </div>
+              <div class="field is-full">
+                <label for="patient-allergies">Known Allergies (Optional)</label>
+                <textarea id="patient-allergies" name="allergies" placeholder="List any drug or food allergies for prescription safety checks (leave blank if none)"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div id="booking-feedback" class="form-feedback" role="alert" hidden></div>
+
+          <div>
+            <button type="submit" class="btn btn-dark">Confirm Appointment</button>
+          </div>
+        </form>
+
+        <aside class="summary-card" aria-label="Booking summary">
+          <h3>Visit Summary</h3>
+          <div class="summary-list">
+            <div class="summary-row"><span>Doctor</span><strong id="sum-doctor">—</strong></div>
+            <div class="summary-row"><span>Specialization</span><strong id="sum-spec">—</strong></div>
+            <div class="summary-row"><span>Session</span><strong id="sum-session">—</strong></div>
+            <div class="summary-row"><span>Availability</span><strong id="sum-slots">—</strong></div>
+            <div class="summary-row"><span>Consult Pace</span><strong id="sum-pace">—</strong></div>
+          </div>
+          <div class="summary-note">
+            Each patient can hold one active booking per doctor session. Queue tickets restart at #1 per session and are issued only after physical check-in at reception.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="booking-confirm" class="confirm-card" hidden>
+        <div class="confirm-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <h2>Appointment Reserved</h2>
+        <p>Present your reference at reception when you arrive to receive your live queue ticket.</p>
+        <div id="confirm-summary" class="confirm-summary"></div>
+        <div class="confirm-actions">
+          <button id="book-another-btn" type="button" class="btn btn-dark">Book Another Visit</button>
+          <a class="btn btn-glass" href="../index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. Deep-Navy Curved Footer Card -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-card" data-reveal>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html">
+            <img src="../assets/icarely-symbol.svg" alt="" width="30" height="30">
+            <span>iCarely</span>
+          </a>
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 iCarely Outpatient Clinic System.</span>
+        <span>Data Privacy Act of 2012 (RA 10173) Compliant</span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

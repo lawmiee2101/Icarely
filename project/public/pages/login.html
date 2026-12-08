@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | iCarely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="pages.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="doctors.html">Find a Doctor</a></li>
+        <li><a href="../index.html#contact">Contact Us</a></li>
+        <li class="account"><a href="login.html" aria-current="page">Sign In</a></li>
+      </ul>
+      <a class="booking" href="book.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Unified Sign In Full-Viewport Curved Card -->
+    <section class="card-section login-hero" aria-labelledby="login-title">
+      <div class="login-intro">
+        <h1 id="login-title" data-hero-anim>One sign in for<br><em>every role.</em></h1>
+        <p data-hero-anim>Patients, receptionists, doctors, and administrators sign in here. Your account role is verified automatically and opens the right workspace.</p>
+        <div class="role-chips" data-hero-anim aria-label="Supported clinic roles">
+          <span class="role-chip">Patient</span>
+          <span class="role-chip">Receptionist</span>
+          <span class="role-chip">Doctor</span>
+          <span class="role-chip">Administrator</span>
+        </div>
+      </div>
+
+      <div class="login-card" data-hero-anim>
+        <h2>Sign In</h2>
+        <p>Use your clinic username or email and password.</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field">
+            <label for="login-identifier">Username or Email</label>
+            <input id="login-identifier" name="identifier" type="text" placeholder="e.g. dr.santos or staff.ana" autocomplete="username" required>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button id="toggle-password" type="button" class="toggle-password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <div id="login-feedback" class="form-feedback" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-dark">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <span>Preview auto-routing by role (demo credentials):</span>
+          <div class="demo-buttons">
+            <button type="button" class="demo-btn" data-demo-role="patient">Patient</button>
+            <button type="button" class="demo-btn" data-demo-role="receptionist">Receptionist</button>
+            <button type="button" class="demo-btn" data-demo-role="doctor">Doctor</button>
+            <button type="button" class="demo-btn" data-demo-role="admin">Admin</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. Deep-Navy Curved Footer Card -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-card" data-reveal>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html">
+            <img src="../assets/icarely-symbol.svg" alt="" width="30" height="30">
+            <span>iCarely</span>
+          </a>
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 iCarely Outpatient Clinic System.</span>
+        <span>Data Privacy Act of 2012 (RA 10173) Compliant</span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

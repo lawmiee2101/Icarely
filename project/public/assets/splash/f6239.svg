@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2066.5" height="2240" viewBox="0 0 2066.5 2240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-120" y="-120" width="2306.5" height="2480"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(60px);clip-path:url(#bgblur_0_0_5_clip_path);height:100%;width:100%"></div></foreignObject><path id="Vector 2" data-figma-bg-blur-radius="120" d="M4.5 95.5V4.5H1176.25C1274.69 4.5 1354.5 84.3052 1354.5 182.75C1354.5 281.195 1434.31 361 1532.75 361H1762C1927.69 361 2062 495.315 2062 661V1298.25V1864.5C2062 2069.4 1895.9 2235.5 1691 2235.5C1486.1 2235.5 1320 2069.4 1320 1864.5V1224C1320 1058.31 1185.69 924 1020 924H965.034C816.995 924 695.105 807.63 688.25 659.75C681.395 511.87 559.505 395.5 411.466 395.5H304.5C138.815 395.5 4.5 261.185 4.5 95.5Z" fill="url(#paint0_linear_0_5)" fill-opacity="0.5" stroke-width="9" stroke="url(#paint1_linear_0_5)" stroke-opacity="0.6"/>
+<defs>
+<clipPath id="bgblur_0_0_5_clip_path" transform="translate(120 120)"><path d="M4.5 95.5V4.5H1176.25C1274.69 4.5 1354.5 84.3052 1354.5 182.75C1354.5 281.195 1434.31 361 1532.75 361H1762C1927.69 361 2062 495.315 2062 661V1298.25V1864.5C2062 2069.4 1895.9 2235.5 1691 2235.5C1486.1 2235.5 1320 2069.4 1320 1864.5V1224C1320 1058.31 1185.69 924 1020 924H965.034C816.995 924 695.105 807.63 688.25 659.75C681.395 511.87 559.505 395.5 411.466 395.5H304.5C138.815 395.5 4.5 261.185 4.5 95.5Z"/>
+</clipPath><linearGradient id="paint0_linear_0_5" x1="58.5001" y1="4.49996" x2="1844.5" y2="2194" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EBEBEB" stop-opacity="0.8"/>
+<stop stop-color="white" stop-opacity="0.693532"/>
+<stop offset="0.388975" stop-color="#799BD2"/>
+<stop offset="0.994177"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="2527" y1="486" x2="1226" y2="81" gradientUnits="userSpaceOnUse">
+<stop offset="0.193793" stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

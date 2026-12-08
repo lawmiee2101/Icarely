@@ -1,0 +1,410 @@
+// =============================================================================
+// iCarely — Shared Clinic Data & Page Interactions (Doctors + Booking)
+// Structured directly from DOCTOR_TABLE & SCHEDULE_TABLE in schema.sql
+// =============================================================================
+
+const CLINIC_DOCTORS = [
+  {
+    doctor_id: 1,
+    full_name: 'Dr. Elena Santos',
+    initials: 'ES',
+    specialization: 'General Medicine',
+    license_no: 'PRC-0148291',
+    contact_no: '0917-412-8801',
+    sessions: [
+      { schedule_id: 101, session_date: '2026-12-09', label: 'Wed, Dec 9', start_time: '09:00 AM', end_time: '12:00 PM', max_patients: 15, booked_count: 11, avg_consult_minutes: 15 },
+      { schedule_id: 102, session_date: '2026-12-10', label: 'Thu, Dec 10', start_time: '01:30 PM', end_time: '04:30 PM', max_patients: 12, booked_count: 5, avg_consult_minutes: 15 },
+    ],
+  },
+  {
+    doctor_id: 2,
+    full_name: 'Dr. Marco Villanueva',
+    initials: 'MV',
+    specialization: 'Internal Medicine',
+    license_no: 'PRC-0132044',
+    contact_no: '0917-554-1920',
+    sessions: [
+      { schedule_id: 103, session_date: '2026-12-09', label: 'Wed, Dec 9', start_time: '01:00 PM', end_time: '05:00 PM', max_patients: 10, booked_count: 10, avg_consult_minutes: 20 },
+      { schedule_id: 104, session_date: '2026-12-11', label: 'Fri, Dec 11', start_time: '09:00 AM', end_time: '12:00 PM', max_patients: 10, booked_count: 4, avg_consult_minutes: 20 },
+    ],
+  },
+  {
+    doctor_id: 3,
+    full_name: 'Dr. Clara Reyes',
+    initials: 'CR',
+    specialization: 'Pediatrics',
+    license_no: 'PRC-0159832',
+    contact_no: '0918-302-7741',
+    sessions: [
+      { schedule_id: 105, session_date: '2026-12-09', label: 'Wed, Dec 9', start_time: '08:30 AM', end_time: '11:30 AM', max_patients: 14, booked_count: 8, avg_consult_minutes: 15 },
+      { schedule_id: 106, session_date: '2026-12-10', label: 'Thu, Dec 10', start_time: '08:30 AM', end_time: '11:30 AM', max_patients: 14, booked_count: 3, avg_consult_minutes: 15 },
+    ],
+  },
+  {
+    doctor_id: 4,
+    full_name: 'Dr. Sofia Mendoza',
+    initials: 'SM',
+    specialization: 'OB-GYN',
+    license_no: 'PRC-0127610',
+    contact_no: '0917-889-4102',
+    sessions: [
+      { schedule_id: 107, session_date: '2026-12-10', label: 'Thu, Dec 10', start_time: '10:00 AM', end_time: '02:00 PM', max_patients: 12, booked_count: 9, avg_consult_minutes: 20 },
+      { schedule_id: 108, session_date: '2026-12-12', label: 'Sat, Dec 12', start_time: '09:00 AM', end_time: '01:00 PM', max_patients: 12, booked_count: 4, avg_consult_minutes: 20 },
+    ],
+  },
+  {
+    doctor_id: 5,
+    full_name: 'Dr. Rafael Cruz',
+    initials: 'RC',
+    specialization: 'Dermatology',
+    license_no: 'PRC-0164128',
+    contact_no: '0919-601-3395',
+    sessions: [
+      { schedule_id: 109, session_date: '2026-12-09', label: 'Wed, Dec 9', start_time: '02:00 PM', end_time: '05:30 PM', max_patients: 14, booked_count: 6, avg_consult_minutes: 15 },
+      { schedule_id: 110, session_date: '2026-12-11', label: 'Fri, Dec 11', start_time: '02:00 PM', end_time: '05:30 PM', max_patients: 14, booked_count: 2, avg_consult_minutes: 15 },
+    ],
+  },
+  {
+    doctor_id: 6,
+    full_name: 'Dr. Adrian Lim',
+    initials: 'AL',
+    specialization: 'General Medicine',
+    license_no: 'PRC-0151109',
+    contact_no: '0917-220-9045',
+    sessions: [
+      { schedule_id: 111, session_date: '2026-12-10', label: 'Thu, Dec 10', start_time: '08:00 AM', end_time: '11:30 AM', max_patients: 16, booked_count: 7, avg_consult_minutes: 12 },
+      { schedule_id: 112, session_date: '2026-12-12', label: 'Sat, Dec 12', start_time: '01:00 PM', end_time: '04:30 PM', max_patients: 16, booked_count: 5, avg_consult_minutes: 12 },
+    ],
+  },
+];
+
+// =============================================================================
+// Find a Doctor Page Logic
+// =============================================================================
+function initDoctorsPage() {
+  const grid = document.getElementById('doctor-grid');
+  if (!grid) return;
+
+  const searchInput = document.getElementById('doctor-search');
+  const pillsWrap = document.getElementById('spec-filters');
+  const countEl = document.getElementById('doctor-count');
+  let activeSpec = 'All';
+
+  const specializations = ['All', ...new Set(CLINIC_DOCTORS.map((d) => d.specialization))];
+
+  pillsWrap.innerHTML = specializations
+    .map(
+      (spec) =>
+        `<button type="button" class="filter-pill${spec === activeSpec ? ' is-active' : ''}" data-spec="${spec}">${spec}</button>`
+    )
+    .join('');
+
+  function renderDoctors() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const filtered = CLINIC_DOCTORS.filter((doc) => {
+      const matchesSpec = activeSpec === 'All' || doc.specialization === activeSpec;
+      const matchesQuery =
+        !query ||
+        doc.full_name.toLowerCase().includes(query) ||
+        doc.specialization.toLowerCase().includes(query) ||
+        doc.license_no.toLowerCase().includes(query);
+      return matchesSpec && matchesQuery;
+    });
+
+    if (countEl) {
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'doctor' : 'doctors'} available`;
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <h3>No doctors match your search</h3>
+          <p>Try a different name or switch back to All specializations.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((doc) => {
+        const firstOpen = doc.sessions.find((s) => s.booked_count < s.max_patients);
+        const bookHref = firstOpen
+          ? `book.html?doctor=${doc.doctor_id}&schedule=${firstOpen.schedule_id}`
+          : `book.html?doctor=${doc.doctor_id}`;
+        const avgPace = doc.sessions[0]?.avg_consult_minutes ?? 15;
+
+        const sessionsHtml = doc.sessions
+          .map((s) => {
+            const remaining = s.max_patients - s.booked_count;
+            const isFull = remaining <= 0;
+            return `
+              <div class="session-row">
+                <div class="session-time">
+                  <strong>${s.label}</strong>
+                  <span>${s.start_time} – ${s.end_time}</span>
+                </div>
+                <span class="slot-status${isFull ? ' is-full' : ''}">
+                  ${isFull ? 'Session Full' : `${remaining} / ${s.max_patients} left`}
+                </span>
+              </div>`;
+          })
+          .join('');
+
+        return `
+          <article class="doctor-card">
+            <div class="doctor-top">
+              <div class="doctor-monogram" aria-hidden="true">${doc.initials}</div>
+              <div>
+                <h3>${doc.full_name}</h3>
+                <div class="doctor-spec">${doc.specialization}</div>
+              </div>
+            </div>
+
+            <div class="doctor-details">
+              <span class="meta-chip">License <strong>${doc.license_no}</strong></span>
+              <span class="meta-chip">Pace <strong>~${avgPace} min</strong></span>
+            </div>
+
+            <div class="doctor-sessions">${sessionsHtml}</div>
+
+            <a class="btn btn-dark" href="${bookHref}">Book Appointment</a>
+          </article>`;
+      })
+      .join('');
+  }
+
+  pillsWrap.addEventListener('click', (event) => {
+    const btn = event.target.closest('.filter-pill');
+    if (!btn) return;
+    activeSpec = btn.dataset.spec;
+    pillsWrap.querySelectorAll('.filter-pill').forEach((el) => {
+      el.classList.toggle('is-active', el === btn);
+    });
+    renderDoctors();
+  });
+
+  searchInput?.addEventListener('input', renderDoctors);
+  renderDoctors();
+}
+
+// =============================================================================
+// Book Appointment Page Logic
+// =============================================================================
+function initBookingPage() {
+  const form = document.getElementById('booking-form');
+  if (!form) return;
+
+  const doctorSelect = document.getElementById('doctor-select');
+  const sessionPicker = document.getElementById('session-picker');
+  const feedbackEl = document.getElementById('booking-feedback');
+  const layoutEl = document.getElementById('booking-layout');
+  const confirmEl = document.getElementById('booking-confirm');
+  const confirmSummaryEl = document.getElementById('confirm-summary');
+  const resetBtn = document.getElementById('book-another-btn');
+
+  // Summary targets
+  const sumDoctor = document.getElementById('sum-doctor');
+  const sumSpec = document.getElementById('sum-spec');
+  const sumSession = document.getElementById('sum-session');
+  const sumSlots = document.getElementById('sum-slots');
+  const sumPace = document.getElementById('sum-pace');
+
+  const params = new URLSearchParams(window.location.search);
+  const initialDoctorId = Number(params.get('doctor')) || CLINIC_DOCTORS[0].doctor_id;
+  const initialScheduleId = Number(params.get('schedule')) || null;
+
+  let selectedDoctor = CLINIC_DOCTORS.find((d) => d.doctor_id === initialDoctorId) || CLINIC_DOCTORS[0];
+  let selectedSession = null;
+
+  // Track submitted bookings in memory to demonstrate no-duplicate-booking rule
+  const recentBookings = new Set();
+
+  doctorSelect.innerHTML = CLINIC_DOCTORS.map(
+    (doc) =>
+      `<option value="${doc.doctor_id}"${doc.doctor_id === selectedDoctor.doctor_id ? ' selected' : ''}>${doc.full_name} — ${doc.specialization}</option>`
+  ).join('');
+
+  function updateSummary() {
+    sumDoctor.textContent = selectedDoctor.full_name;
+    sumSpec.textContent = selectedDoctor.specialization;
+    if (selectedSession) {
+      const remaining = selectedSession.max_patients - selectedSession.booked_count;
+      sumSession.textContent = `${selectedSession.label}, ${selectedSession.start_time}`;
+      sumSlots.textContent = `${remaining} of ${selectedSession.max_patients} left`;
+      sumPace.textContent = `~${selectedSession.avg_consult_minutes} mins / patient`;
+    } else {
+      sumSession.textContent = 'Select a session';
+      sumSlots.textContent = '—';
+      sumPace.textContent = '—';
+    }
+  }
+
+  function renderSessions(preferredScheduleId = null) {
+    const preferred = selectedDoctor.sessions.find(
+      (s) => s.schedule_id === preferredScheduleId && s.booked_count < s.max_patients
+    );
+    const firstAvailable = selectedDoctor.sessions.find((s) => s.booked_count < s.max_patients);
+    selectedSession = preferred || firstAvailable || null;
+
+    sessionPicker.innerHTML = selectedDoctor.sessions
+      .map((s) => {
+        const remaining = s.max_patients - s.booked_count;
+        const isFull = remaining <= 0;
+        const isSelected = selectedSession && selectedSession.schedule_id === s.schedule_id;
+        return `
+          <button
+            type="button"
+            class="session-option${isSelected ? ' is-selected' : ''}"
+            data-schedule-id="${s.schedule_id}"
+            ${isFull ? 'disabled' : ''}
+          >
+            <strong>${s.label}</strong>
+            <span>${s.start_time} – ${s.end_time}</span>
+            <small>${isFull ? 'Session Full (No Overbooking)' : `${remaining} / ${s.max_patients} slots available`}</small>
+          </button>`;
+      })
+      .join('');
+
+    updateSummary();
+  }
+
+  doctorSelect.addEventListener('change', () => {
+    const id = Number(doctorSelect.value);
+    selectedDoctor = CLINIC_DOCTORS.find((d) => d.doctor_id === id) || CLINIC_DOCTORS[0];
+    renderSessions();
+    if (feedbackEl) feedbackEl.hidden = true;
+  });
+
+  sessionPicker.addEventListener('click', (event) => {
+    const btn = event.target.closest('.session-option');
+    if (!btn || btn.disabled) return;
+    const schedId = Number(btn.dataset.scheduleId);
+    selectedSession = selectedDoctor.sessions.find((s) => s.schedule_id === schedId) || null;
+    sessionPicker.querySelectorAll('.session-option').forEach((el) => {
+      el.classList.toggle('is-selected', el === btn);
+    });
+    updateSummary();
+    if (feedbackEl) feedbackEl.hidden = true;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!selectedSession) {
+      feedbackEl.textContent = 'Please select an available doctor session before booking.';
+      feedbackEl.hidden = false;
+      return;
+    }
+
+    const formData = new FormData(form);
+    const fullName = String(formData.get('full_name') || '').trim();
+    const contactNo = String(formData.get('contact_no') || '').trim();
+    const birthDate = String(formData.get('birth_date') || '').trim();
+    const sex = String(formData.get('sex') || '').trim();
+    const allergies = String(formData.get('allergies') || '').trim() || 'None declared';
+
+    const duplicateKey = `${selectedSession.schedule_id}:${fullName.toLowerCase()}:${contactNo}`;
+    if (recentBookings.has(duplicateKey)) {
+      feedbackEl.textContent = 'You already hold an active booking for this doctor session (duplicate bookings are not allowed).';
+      feedbackEl.hidden = false;
+      return;
+    }
+
+    // Reserve slot locally (preview until backend API is wired)
+    selectedSession.booked_count += 1;
+    recentBookings.add(duplicateKey);
+    feedbackEl.hidden = true;
+
+    const refCode = `IC-${selectedSession.schedule_id}-${String(selectedSession.booked_count).padStart(2, '0')}`;
+    confirmSummaryEl.innerHTML = `
+      <div class="summary-row"><span>Reference</span><strong>${refCode}</strong></div>
+      <div class="summary-row"><span>Patient</span><strong>${fullName} (${sex}, ${birthDate})</strong></div>
+      <div class="summary-row"><span>Doctor</span><strong>${selectedDoctor.full_name}</strong></div>
+      <div class="summary-row"><span>Session</span><strong>${selectedSession.label} · ${selectedSession.start_time} – ${selectedSession.end_time}</strong></div>
+      <div class="summary-row"><span>Allergies</span><strong>${allergies}</strong></div>
+      <div class="summary-row"><span>Status</span><strong>Booked (Check in at reception for queue ticket)</strong></div>
+    `;
+
+    layoutEl.hidden = true;
+    confirmEl.hidden = false;
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form.reset();
+    renderSessions();
+    confirmEl.hidden = true;
+    layoutEl.hidden = false;
+  });
+
+  renderSessions(initialScheduleId);
+}
+
+// =============================================================================
+// Unified Sign In Page Logic (Patient, Receptionist, Doctor, Admin)
+// Matches USER_TABLE (username, email, password_hash, role, account_status)
+// =============================================================================
+const DEMO_USERS = [
+  { username: 'patient.juan', email: 'juan@icarely.clinic', password: 'password123', role: 'patient', name: 'Juan Dela Cruz', status: 'active', route: 'Patient Dashboard' },
+  { username: 'staff.ana', email: 'ana.reception@icarely.clinic', password: 'password123', role: 'receptionist', name: 'Ana Morales', status: 'active', route: 'Receptionist Dashboard' },
+  { username: 'dr.santos', email: 'elena.santos@icarely.clinic', password: 'password123', role: 'doctor', name: 'Dr. Elena Santos', status: 'active', route: 'Doctor Dashboard' },
+  { username: 'admin.icarely', email: 'admin@icarely.clinic', password: 'password123', role: 'admin', name: 'Clinic Administrator', status: 'active', route: 'Admin Dashboard' },
+];
+
+function initLoginPage() {
+  const form = document.getElementById('login-form');
+  if (!form) return;
+
+  const identifierInput = document.getElementById('login-identifier');
+  const passwordInput = document.getElementById('login-password');
+  const toggleBtn = document.getElementById('toggle-password');
+  const feedbackEl = document.getElementById('login-feedback');
+  const demoButtons = document.querySelectorAll('[data-demo-role]');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+    toggleBtn.setAttribute('aria-pressed', String(isPassword));
+  });
+
+  demoButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const user = DEMO_USERS.find((u) => u.role === btn.dataset.demoRole);
+      if (!user) return;
+      identifierInput.value = user.username;
+      passwordInput.value = user.password;
+      feedbackEl.hidden = true;
+      identifierInput.focus();
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const id = identifierInput.value.trim().toLowerCase();
+    const pass = passwordInput.value;
+
+    const matched = DEMO_USERS.find(
+      (u) => (u.username.toLowerCase() === id || u.email.toLowerCase() === id) && u.password === pass
+    );
+
+    if (!matched) {
+      feedbackEl.classList.remove('is-success');
+      feedbackEl.textContent = 'Invalid username/email or password. Try one of the role presets below to preview.';
+      feedbackEl.hidden = false;
+      return;
+    }
+
+    if (matched.status !== 'active') {
+      feedbackEl.classList.remove('is-success');
+      feedbackEl.textContent = 'This account is inactive. Please contact the clinic administrator.';
+      feedbackEl.hidden = false;
+      return;
+    }
+
+    feedbackEl.classList.add('is-success');
+    feedbackEl.textContent = `Signed in as ${matched.name} (${matched.role}) — ready to route to ${matched.route}.`;
+    feedbackEl.hidden = false;
+  });
+}
+
+initDoctorsPage();
+initBookingPage();
+initLoginPage();

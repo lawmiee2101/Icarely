@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a Doctor | iCarely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="pages.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="doctors.html" aria-current="page">Find a Doctor</a></li>
+        <li><a href="../index.html#contact">Contact Us</a></li>
+        <li class="account"><a href="login.html">Sign In</a></li>
+      </ul>
+      <a class="booking" href="book.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero + Filter Curved Card -->
+    <section class="card-section page-hero" aria-labelledby="doctors-title">
+      <div class="page-hero-head">
+        <h1 id="doctors-title" data-hero-anim>Find the right<br><em>clinic doctor.</em></h1>
+        <p data-hero-anim>Browse outpatient physicians by specialization, check remaining session slots, and reserve your visit directly.</p>
+      </div>
+
+      <div class="filter-panel" data-hero-anim>
+        <label class="search-field" for="doctor-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="doctor-search" type="search" placeholder="Search by doctor name, specialization, or license number..." autocomplete="off">
+        </label>
+        <div id="spec-filters" class="filter-pills" role="group" aria-label="Filter by specialization"></div>
+      </div>
+    </section>
+
+    <!-- 2. Doctors Directory Curved Card -->
+    <section class="card-section" aria-labelledby="directory-heading" data-reveal>
+      <div class="directory-meta">
+        <h2 id="directory-heading">Available Physicians</h2>
+        <span id="doctor-count" class="directory-count"></span>
+      </div>
+      <div id="doctor-grid" class="doctor-grid"></div>
+    </section>
+  </main>
+
+  <!-- 3. Deep-Navy Curved Footer Card -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-card" data-reveal>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="footer-brand" href="../index.html">
+            <img src="../assets/icarely-symbol.svg" alt="" width="30" height="30">
+            <span>iCarely</span>
+          </a>
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 iCarely Outpatient Clinic System.</span>
+        <span>Data Privacy Act of 2012 (RA 10173) Compliant</span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

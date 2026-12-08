@@ -1,0 +1,348 @@
+/* ==========================================================================
+   iCarely Splash Screen 
+   ========================================================================== */
+
+body.splash-active {
+  overflow: hidden;
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #1e1e1e;
+  overflow: hidden;
+  user-select: none;
+  animation: splash-screen-lifecycle 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3840px;
+  height: 2160px;
+  background: #1e1e1e;
+  overflow: clip;
+  transform: translate(-50%, -50%) scale(var(--splash-scale, 0.5));
+  transform-origin: center center;
+}
+
+.splash-layer {
+  position: absolute;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.splash-layer img {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-inset {
+  position: absolute;
+}
+
+.splash-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-flex>div {
+  flex: none;
+}
+
+.splash-box {
+  position: relative;
+}
+
+.splash-box>img {
+  position: absolute;
+  inset: 0;
+}
+
+/* ==========================================================================
+   Figma Layer Geometry + Gentle Staggered Entrances
+   ========================================================================== */
+
+/* Layer 1: 28:338 (Rectangle 1 — bottom-center) */
+.splash-l1 {
+  left: 1113.5px;
+  top: 440px;
+  width: 1857.5px;
+  height: 2174px;
+  --enter-x: 0px;
+  --enter-y: 44px;
+  animation: splash-layer-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.splash-l1 .splash-inset {
+  inset: 0 0 0 41.72%;
+}
+
+/* Layer 2: 28:339 (Vector 1 — top-left) */
+.splash-l2 {
+  left: -34px;
+  top: -286px;
+  width: 1589px;
+  height: 1040px;
+  --enter-x: -44px;
+  --enter-y: -36px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+
+/* Layer 3: 28:340 (Vector 5 — top-right upper) */
+.splash-l3 {
+  left: 2240px;
+  top: -219px;
+  width: 1356px;
+  height: 905px;
+  --enter-x: 36px;
+  --enter-y: -40px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+
+.splash-l3 .splash-flip {
+  transform: scaleY(-1);
+}
+
+.splash-l3 .splash-box {
+  width: 1356px;
+  height: 905px;
+}
+
+/* Layer 4: 28:341 (Vector 3 — far top-right) */
+.splash-l4 {
+  left: 3148px;
+  top: -286px;
+  width: 1589px;
+  height: 1040px;
+  --enter-x: 48px;
+  --enter-y: -28px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+}
+
+.splash-l4 .splash-flip {
+  transform: scaleY(-1) rotate(180deg);
+}
+
+.splash-l4 .splash-box {
+  width: 1589px;
+  height: 1040px;
+}
+
+/* Layer 5: 28:342 (Rectangle 3 — center-left column) */
+.splash-l5 {
+  left: 874px;
+  top: 528px;
+  width: 1469.5px;
+  height: 2174px;
+  --enter-x: -32px;
+  --enter-y: 44px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.50s forwards;
+}
+
+.splash-l5 .splash-flip {
+  transform: scaleY(-1) rotate(180deg);
+}
+
+.splash-l5 .splash-box {
+  width: 1469.5px;
+  height: 2174px;
+}
+
+/* Layer 6: 28:343 (Vector 4 — bottom-left) */
+.splash-l6 {
+  left: -34px;
+  top: 1007px;
+  width: 1589px;
+  height: 1040px;
+  --enter-x: -48px;
+  --enter-y: 36px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+.splash-l6 .splash-flip {
+  transform: rotate(180deg);
+}
+
+.splash-l6 .splash-box {
+  width: 1589px;
+  height: 1040px;
+}
+
+/* Layer 7: 28:344 (Star 1 — ambient backdrop glow) */
+.splash-l7 {
+  left: -4550px;
+  top: -3921px;
+  width: 9033px;
+  height: 9030px;
+  --enter-x: 0px;
+  --enter-y: 0px;
+  animation: splash-layer-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+.splash-l7 .splash-inset {
+  inset: 40.54%;
+}
+
+/* Layer 8: 28:345 (Rectangle 2 — bottom-right) */
+.splash-l8 {
+  left: 1920px;
+  top: 550.5px;
+  width: 1960.5px;
+  height: 1932.5px;
+  --enter-x: 44px;
+  --enter-y: 40px;
+  animation: splash-layer-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.76s forwards;
+}
+
+.splash-l8 .splash-inset {
+  inset: 0 -0.2% 0.2% 40.63%;
+}
+
+/* Layer 9: 28:346 (Vector 2 — right glass sweep) */
+.splash-l9 {
+  left: 1370px;
+  top: -68px;
+  width: 2057.5px;
+  height: 2231px;
+  --enter-x: 36px;
+  --enter-y: -24px;
+  animation: splash-layer-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
+}
+
+.splash-l9 .splash-inset {
+  inset: -0.2% -0.22%;
+}
+
+/* Layer 10: 28:347 (Rectangle 4 — lower horizontal sweep) */
+.splash-l10 {
+  left: -577px;
+  top: 528px;
+  width: 4172.5px;
+  height: 2495px;
+  --enter-x: -24px;
+  --enter-y: 48px;
+  animation: splash-layer-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.84s forwards;
+}
+
+.splash-l10 .splash-flip {
+  transform: rotate(90deg);
+}
+
+.splash-l10 .splash-box {
+  width: 2495px;
+  height: 4172.5px;
+}
+
+.splash-l10 .splash-inset {
+  inset: 0 0 0.34% 26.37%;
+}
+
+/* Layer 11: 28:349 (Centered Logo — two interlocking pieces merging) */
+.splash-logo {
+  left: calc(50% - 0.42px);
+  top: calc(50% + 0.5px);
+  width: 569.169px;
+  height: 543px;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.splash-logo .splash-logo-piece {
+  position: absolute;
+  width: 67.8%;
+  height: 68.68%;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.splash-logo .splash-logo-top {
+  top: 0;
+  right: 0;
+  animation: splash-merge-top 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.splash-logo .splash-logo-bottom {
+  bottom: 0;
+  left: 0;
+  animation: splash-merge-bottom 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes splash-screen-lifecycle {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-layer-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 0px), var(--enter-y, 0px), 0) scale(0.975);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splash-merge-top {
+  0% {
+    opacity: 0;
+    transform: translate3d(120px, -120px, 0) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splash-merge-bottom {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120px, 120px, 0) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-layer,
+  .splash-logo .splash-logo-piece {
+    opacity: 1;
+    animation: none;
+  }
+
+  .splash-logo {
+    transform: translate(-50%, -50%);
+  }
+
+  .splash-logo .splash-logo-piece {
+    transform: none;
+  }
+}

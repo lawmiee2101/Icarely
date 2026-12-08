@@ -1,0 +1,655 @@
+/* ==========================================================================
+   iCarely Homepage — Curved-Card Editorial Layout
+   ========================================================================== */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Shared full-viewport curved card shell per section */
+.card-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 40px rgba(20, 32, 56, 0.045);
+  padding: clamp(4.5rem, 8vw, 6.5rem) clamp(1.75rem, 6vw, 6rem);
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 38rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-header h2 {
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.section-header p {
+  margin-top: 0.85rem;
+  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+  line-height: 1.65;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-dark {
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(20, 32, 56, 0.2);
+}
+
+.btn-dark:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.btn-light:hover {
+  background: #eaf2fb;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   1. Hero Curved Card (Atmospheric Sky Gradient — No Person)
+   ========================================================================== */
+
+.hero-card {
+  background:
+    radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.68), transparent 44%),
+    radial-gradient(circle at 22% 88%, rgba(166, 210, 252, 0.45), transparent 48%),
+    linear-gradient(150deg, #8fb0de 0%, #bdd4f2 46%, #edf3fb 100%);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding: clamp(6rem, 10vw, 8rem) clamp(1.75rem, 6vw, 6rem) clamp(3.5rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  min-height: 100svh;
+}
+
+.hero-copy h1 {
+  font-size: clamp(3rem, 5.8vw, 5.2rem);
+  line-height: 0.98;
+  color: #13223b;
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  color: #2f5489;
+}
+
+.hero-copy p {
+  margin-top: 1.35rem;
+  max-width: 36ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  color: #2c415e;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  margin-top: 1.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Hero Right: Floating Glass Queue Stage */
+.hero-visual {
+  position: relative;
+  min-height: clamp(21rem, 34vw, 27rem);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.hero-orb {
+  position: absolute;
+  width: clamp(15rem, 26vw, 22rem);
+  height: clamp(15rem, 26vw, 22rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(166, 210, 252, 0.12) 68%, transparent 100%);
+  z-index: -2;
+}
+
+.hero-emblem {
+  width: clamp(14rem, 26vw, 23rem);
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 28px 54px rgba(34, 62, 108, 0.16));
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. Connected Clinic Flow Card (Hub & Spoke Diagram)
+   ========================================================================== */
+
+.hub-diagram {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-top: 0.5rem;
+}
+
+.hub-center {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 0.8rem;
+  background: var(--navy);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 32px rgba(20, 32, 56, 0.22);
+  position: relative;
+  z-index: 2;
+}
+
+.hub-center img {
+  width: 34px;
+  height: 34px;
+}
+
+.hub-nodes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hub-node {
+  background: #f5f9fe;
+  border-radius: 0.85rem;
+  padding: 1.35rem 1rem;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hub-node:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(73, 107, 162, 0.1);
+}
+
+.hub-node-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 0.75rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(20, 32, 56, 0.06);
+}
+
+.hub-node h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.hub-node p {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   3. Bento Feature Cards (3 Tall Curved Gradient Cards — No People)
+   ========================================================================== */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.bento-item {
+  border-radius: 0.95rem;
+  padding: 1.65rem;
+  min-height: 21rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-item--one {
+  background: linear-gradient(160deg, #98b8e3 0%, #c9def6 55%, #edf4fc 100%);
+}
+
+.bento-item--two {
+  background: linear-gradient(160deg, #87abdc 0%, #bdd5f3 52%, #e8f1fb 100%);
+}
+
+.bento-item--three {
+  background: linear-gradient(160deg, #799fd3 0%, #b5cff0 52%, #e5effb 100%);
+}
+
+.bento-copy h3 {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.bento-copy p {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: #2b4260;
+  line-height: 1.55;
+}
+
+.bento-preview {
+  margin-top: 1.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 12px 26px rgba(20, 38, 72, 0.08);
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding-block: 0.45rem;
+}
+
+.preview-row span {
+  color: var(--muted);
+}
+
+.preview-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.slot-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #e6f0fb;
+  color: var(--primary);
+}
+
+.mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  height: 62px;
+  padding-top: 0.6rem;
+}
+
+.mini-bars span {
+  flex: 1;
+  border-radius: 0.45rem;
+  background: linear-gradient(180deg, #496ba2, #a6d2fc);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   4. Clinic Metrics Curved Card
+   ========================================================================== */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.metric-item {
+  padding-top: 0.25rem;
+}
+
+.metric-value {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+  line-height: 1;
+  color: var(--ink);
+  padding-bottom: 0.5rem;
+}
+
+.metric-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.75rem;
+  background: #f1f6fc;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin: 1.1rem 0 0.75rem;
+}
+
+.metric-item h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.metric-item p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. FAQ + Dark CTA Banner Curved Card
+   ========================================================================== */
+
+.faq-list {
+  max-width: 46rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  background: #f5f8fc;
+  border-radius: 0.75rem;
+  padding: 0 1.35rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(20, 32, 56, 0.06);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--primary);
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding-bottom: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cta-strip {
+  max-width: 46rem;
+  margin: 1.75rem auto 0;
+  background: linear-gradient(135deg, #13203b 0%, #243b66 100%);
+  color: #ffffff;
+  border-radius: 0.85rem;
+  padding: 1.35rem 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.cta-strip h3 {
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.cta-strip p {
+  color: #b7c8e0;
+  font-size: 0.86rem;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   6. Deep-Navy Curved Footer Card
+   ========================================================================== */
+
+footer.site-footer {
+  margin-bottom: 0;
+}
+
+.footer-card {
+  background: linear-gradient(155deg, #111b33 0%, #192948 58%, #213760 100%);
+  color: #dce7f5;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding: clamp(4.5rem, 7vw, 6rem) clamp(1.75rem, 6vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  box-shadow: 0 20px 50px rgba(17, 27, 51, 0.16);
+  overflow: hidden;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2.25rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.footer-about p {
+  margin-top: 0.9rem;
+  max-width: 30ch;
+  font-size: 0.88rem;
+  color: #aebfd8;
+  line-height: 1.65;
+}
+
+.footer-col h4 {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8ea7ca;
+  letter-spacing: 0.04em;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col a {
+  color: #dce7f5;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+  color: #a6d2fc;
+}
+
+.footer-col a[aria-disabled] {
+  color: #879ab6;
+  cursor: not-allowed;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: #8ba0bf;
+}
+
+.footer-wordmark {
+  width: 100%;
+  margin-top: auto;
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.24;
+  filter: brightness(1.35) saturate(0.95);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 62rem) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hub-nodes {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 1.5rem;
+  }
+
+  .bento-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --radius-card: 0.8rem;
+  }
+
+  .hub-nodes,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: auto;
+  }
+
+  .cta-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #menu-toggle[aria-expanded="true"] + #nav-links {
+    animation: fade-in 160ms ease-out;
+  }
+
+  .faq-item[open] > p {
+    animation: fade-in 180ms ease-out;
+  }
+}
