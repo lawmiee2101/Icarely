@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Portal | iCarely</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body id="patient-root">
+  <header>
+    <nav aria-label="Patient navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="#pat-appointments">Appointments</a></li>
+        <li><a href="#pat-records">Prescriptions</a></li>
+        <li><a href="#pat-billing">Receipts</a></li>
+        <li><a href="book.html">Book New</a></li>
+      </ul>
+      <button id="signout-btn" type="button" class="booking">Sign Out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dash-hero">
+      <div class="dash-hero-top">
+        <div>
+          <h1>Welcome, <em id="pat-name">Patient</em></h1>
+          <p class="dash-hero-sub">Track your live clinic queue position, manage upcoming appointments, and review prescriptions and billing receipts.</p>
+        </div>
+        <a class="btn btn-dark" href="book.html">Book Appointment</a>
+      </div>
+
+      <div id="dash-mode-banner" class="dash-mode-banner" hidden>
+        <span>Preview mode — sign in as a Patient on Vercel to view your live clinic records.</span>
+        <a class="btn-sm" href="login.html">Sign In</a>
+      </div>
+
+      <div id="patient-feedback" class="form-feedback" role="status" hidden></div>
+
+      <div id="live-ticket-wrap"></div>
+    </section>
+
+    <!-- Appointments -->
+    <section class="dash-section" id="pat-appointments">
+      <div class="dash-section-head">
+        <h2>My Appointments</h2>
+        <p>Booked visits and check-in history.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Session</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pat-appts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Prescriptions & Billing Receipts -->
+    <section class="dash-section" id="pat-records">
+      <div class="dash-grid-2">
+        <div>
+          <div class="dash-section-head">
+            <h2>Prescriptions</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Schedule</th>
+                  <th>Instructions</th>
+                </tr>
+              </thead>
+              <tbody id="pat-rx-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="pat-billing">
+          <div class="dash-section-head">
+            <h2>Billing Receipts</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pat-bills-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
++      <div class="footer-grid">
+        <div class="footer-about">
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+          <br>
+          <div class="footer-bottom">
+            <span>© 2026 iCarely Outpatient Clinic System.</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

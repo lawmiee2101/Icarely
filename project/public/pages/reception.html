@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receptionist Dashboard | iCarely</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body id="reception-root">
+  <header>
+    <nav aria-label="Reception navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="#queue-section">Check-In Queue</a></li>
+        <li><a href="#walkin-section">Walk-Ins</a></li>
+        <li><a href="#billing-section">Billing</a></li>
+      </ul>
+      <button id="signout-btn" type="button" class="booking">Sign Out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dash-hero">
+      <div class="dash-hero-top">
+        <div>
+          <h1>Reception <em>Front Desk</em></h1>
+          <p class="dash-hero-sub">Check in arriving patients for sequential queue tickets, register walk-ins, and issue itemized checkout invoices.</p>
+        </div>
+      </div>
+
+      <div id="dash-mode-banner" class="dash-mode-banner" hidden>
+        <span>Preview mode — sign in as a Receptionist or Admin on Vercel to save live TiDB records.</span>
+        <a class="btn-sm" href="login.html">Sign In</a>
+      </div>
+
+      <div id="reception-feedback" class="form-feedback" role="status" hidden></div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Awaiting Check-In</div>
+          <div id="kpi-booked" class="kpi-value">—</div>
+          <div class="kpi-sub">Booked appointments</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Active in Queue</div>
+          <div id="kpi-queue" class="kpi-value">—</div>
+          <div class="kpi-sub">Checked-in tickets</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Bills Issued</div>
+          <div id="kpi-bills" class="kpi-value">—</div>
+          <div class="kpi-sub">Recent invoices</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Walk-In Policy</div>
+          <div class="kpi-value">Open</div>
+          <div class="kpi-sub">No login required</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Check-In Queue Board -->
+    <section class="dash-section" id="queue-section">
+      <div class="dash-section-head">
+        <h2>Appointments &amp; Live Queue Check-In</h2>
+        <p>Queue numbers reset to #1 per doctor session and are issued atomically on arrival.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Session</th>
+              <th>Queue Ticket</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reception-appts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Walk-In Registration + Itemized Billing Checkout -->
+    <section class="dash-section" id="walkin-section">
+      <div class="dash-grid-2">
+        <div class="panel">
+          <h3>Register Walk-In Patient</h3>
+          <form id="walkin-form" class="stack-form">
+            <div class="field">
+              <label for="walkin-schedule">Doctor Session</label>
+              <select id="walkin-schedule" name="schedule_id" required></select>
+            </div>
+            <div class="field">
+              <label for="walkin-name">Full Name</label>
+              <input id="walkin-name" name="full_name" type="text" placeholder="Juan Dela Cruz" required>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="walkin-birth">Birth Date</label>
+                <input id="walkin-birth" name="birth_date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="walkin-sex">Sex</label>
+                <select id="walkin-sex" name="sex" required>
+                  <option value="F">Female (F)</option>
+                  <option value="M">Male (M)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="walkin-contact">Contact Number</label>
+              <input id="walkin-contact" name="contact_no" type="tel" placeholder="09170000000" required>
+            </div>
+            <div class="field">
+              <label for="walkin-allergies">Known Allergies</label>
+              <input id="walkin-allergies" name="allergies" type="text" placeholder="Optional">
+            </div>
+            <button type="submit" class="btn btn-dark">Register &amp; Issue Queue Ticket</button>
+          </form>
+        </div>
+
+        <div class="panel" id="billing-section">
+          <h3>Checkout &amp; Itemized Billing</h3>
+          <form id="billing-form" class="stack-form">
+            <div class="field">
+              <label for="bill-appointment">Appointment</label>
+              <select id="bill-appointment" name="appointment_id" required></select>
+            </div>
+            <div class="field">
+              <label for="bill-service">Clinical Service</label>
+              <select id="bill-service" name="service_id"></select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bill-item">Supply / Medicine</label>
+                <select id="bill-item" name="item_id"></select>
+              </div>
+              <div class="field">
+                <label for="bill-qty">Supply Qty</label>
+                <input id="bill-qty" name="item_qty" type="number" min="1" value="1">
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bill-discount">Discount (PHP)</label>
+                <input id="bill-discount" name="discount" type="number" step="0.01" min="0" value="0">
+              </div>
+              <div class="field">
+                <label for="bill-paid">Amount Paid (PHP)</label>
+                <input id="bill-paid" name="amount_paid" type="number" step="0.01" min="0" placeholder="500.00">
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bill-method">Payment Method</label>
+                <select id="bill-method" name="payment_method">
+                  <option value="cash">Cash</option>
+                  <option value="GCash">GCash</option>
+                  <option value="card">Card</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bill-ref">Reference No.</label>
+                <input id="bill-ref" name="reference_no" type="text" placeholder="GCash / Card ref">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark">Issue Bill &amp; Deduct Stock</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-section">
+      <div class="dash-section-head">
+        <h2>Recent Invoices</h2>
+        <p>Locked checkout prices with payment status tracking.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Bill</th>
+              <th>Patient</th>
+              <th>Subtotal</th>
+              <th>Discount</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bills-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
++      <div class="footer-grid">
+        <div class="footer-about">
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+          <br>
+          <div class="footer-bottom">
+            <span>© 2026 iCarely Outpatient Clinic System.</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

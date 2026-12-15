@@ -8,7 +8,7 @@
   --line: #dbe5f0;
   --page-bg: #f3f6fb;
   --card-bg: #ffffff;
-  --glass: rgba(255, 255, 255, 0.34);
+  --glass: rgba(255, 255, 255, 0.62);
   --radius-card: 1rem;
   font: 100%/1.55 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -92,7 +92,7 @@ nav button {
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-nav a[href]:hover {
+nav a[href]:not(.booking):hover {
   color: var(--primary);
 }
 
@@ -105,6 +105,12 @@ nav [aria-disabled] {
   padding-left: 0.5rem;
 }
 
+.account a,
+.account a:hover,
+.account a:focus-visible {
+  text-decoration: none;
+}
+
 nav .booking,
 nav button {
   padding-inline: 1.05rem;
@@ -115,11 +121,20 @@ nav .booking {
   background: var(--navy);
   color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 5px 14px rgba(20, 32, 56, 0.16);
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 nav .booking:hover {
-  background: var(--primary);
+  background: #294b7b;
   color: #ffffff;
+  box-shadow: 0 8px 18px rgba(20, 32, 56, 0.22);
+  transform: translateY(-1px);
+}
+
+nav .booking:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(20, 32, 56, 0.16);
 }
 
 nav button {
@@ -138,9 +153,12 @@ nav button {
   display: none !important;
 }
 
-section[id],
+section[id] {
+  scroll-margin-top: 8rem;
+}
+
 footer[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 0;
 }
 
 @media (max-width: 60rem) {

@@ -5,9 +5,8 @@
 
 .page-hero {
   background:
-    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.68), transparent 44%),
-    radial-gradient(circle at 18% 86%, rgba(166, 210, 252, 0.45), transparent 48%),
-    linear-gradient(150deg, #8fb0de 0%, #bdd4f2 46%, #edf3fb 100%);
+    linear-gradient(180deg, rgba(232, 241, 252, 0.56) 0%, rgba(214, 230, 248, 0.42) 52%, rgba(237, 244, 252, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1694327875815-d174bbb99415?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   padding: clamp(6.5rem, 11vw, 8.5rem) clamp(1.75rem, 6vw, 6rem) clamp(3.5rem, 6vw, 5rem);
@@ -105,6 +104,7 @@
 .filter-pill:hover {
   background: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(20, 38, 72, 0.1);
 }
 
 .filter-pill.is-active {
@@ -293,16 +293,13 @@
   gap: 0.8rem;
 }
 
-.step-num {
-  width: 30px;
-  height: 30px;
-  border-radius: 0.55rem;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
+.step-pill .step-num {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
@@ -408,7 +405,15 @@
 
 .session-option:hover:not(:disabled) {
   background: #e9f2fc;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(20, 38, 72, 0.1);
+}
+
+.filter-pill:active,
+.session-option:active:not(:disabled),
+.demo-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .session-option.is-selected {
@@ -552,9 +557,8 @@
 
 .login-hero {
   background:
-    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.7), transparent 44%),
-    radial-gradient(circle at 18% 86%, rgba(166, 210, 252, 0.48), transparent 48%),
-    linear-gradient(150deg, #8fb0de 0%, #bdd4f2 46%, #edf3fb 100%);
+    linear-gradient(180deg, rgba(232, 241, 252, 0.56) 0%, rgba(214, 230, 248, 0.42) 52%, rgba(237, 244, 252, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1694327875815-d174bbb99415?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   padding: clamp(6.5rem, 11vw, 8.5rem) clamp(1.75rem, 6vw, 6rem) clamp(3.5rem, 6vw, 5rem);

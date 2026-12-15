@@ -1,19 +1,23 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>iCarely | Clinic appointments and queue</title>
-  <link rel="icon" href="/assets/icarely-symbol.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icarely-symbol.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="splash.css">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="main.js" defer></script>
 </head>
+
 <body id="home">
   <div id="splash-screen" class="splash-screen" role="status" aria-label="Loading iCarely" data-node-id="28:336" hidden>
     <div id="splash-stage" class="splash-stage">
@@ -96,7 +100,7 @@
       if (navType === 'navigate' && document.referrer) {
         try {
           isSameOriginNav = new URL(document.referrer).origin === location.origin;
-        } catch (e) {}
+        } catch (e) { }
       }
 
       var shouldShowSplash = isMainUrl && (navType === 'reload' || (navType === 'navigate' && !isSameOriginNav));
@@ -133,70 +137,91 @@
     <section class="card-section hero-card" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title" data-hero-anim>Outpatient care,<br><em>calmly queued.</em></h1>
-        <p data-hero-anim>Book session-based appointments, check in at reception, and follow your live queue position and wait time in one clinic system.</p>
+        <p data-hero-anim>Book session-based appointments, check in at reception, and follow your live queue position
+          and wait time in one clinic system.</p>
+
+        <form class="hero-search" action="pages/doctors.html" method="get" role="search" data-hero-anim>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input name="q" type="search" placeholder="Search a doctor or specialization..."
+            aria-label="Search a doctor or specialization" autocomplete="off">
+          <button type="submit" class="btn btn-dark">Find Doctor</button>
+        </form>
+
         <div class="hero-actions" data-hero-anim>
           <a class="btn btn-dark" href="pages/book.html">Book Appointment</a>
-          <a class="btn btn-glass" href="pages/doctors.html">Find a Doctor</a>
+          <a class="btn btn-glass" href="#about">How it works <span aria-hidden="true">↓</span></a>
         </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-orb"></div>
-        <img class="hero-emblem" data-hero-card src="assets/icarely-symbol.svg" alt="">
       </div>
     </section>
 
     <!-- 2. Connected Clinic System Curved Card -->
     <section class="card-section flow-card" id="about" aria-labelledby="flow-title" data-reveal>
       <div class="section-header">
-        <h2 id="flow-title">One Unified Clinic Flow</h2>
-        <p>iCarely connects every stage of an outpatient visit—from session scheduling to check-in tickets, clinical records, billing, and stock tracking.</p>
+        <h2 id="flow-title" data-split-words>One Unified Clinic Flow</h2>
+        <p data-split-words>iCarely connects every stage of an outpatient visit—from session scheduling to check-in
+          tickets, clinical records, billing, and stock tracking.</p>
       </div>
 
-      <div class="hub-diagram">
-        <div class="hub-center" aria-hidden="true">
-          <img src="assets/icarely-symbol.svg" alt="">
+      <div class="flow-timeline" id="flow-timeline">
+        <div class="flow-rail" aria-hidden="true">
+          <div class="flow-rail-fill" id="flow-rail-fill"></div>
+          <div class="flow-arrow" id="flow-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14" />
+              <path d="M19 12l-7 7-7-7" />
+            </svg>
+          </div>
         </div>
 
-        <div class="hub-nodes">
-          <article class="hub-node" data-stagger>
-            <div class="hub-node-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div class="flow-steps">
+          <article class="flow-step" data-flow-step>
+            <div class="flow-step-num" aria-hidden="true">01</div>
+            <div class="flow-step-body">
+              <h3>Booking</h3>
+              <p>Doctors publish daily sessions with strict capacity limits, preventing overbooking and duplicate
+                appointments automatically.</p>
             </div>
-            <h3>Booking</h3>
-            <p>Session caps prevent overbooking and duplicates.</p>
           </article>
 
-          <article class="hub-node" data-stagger>
-            <div class="hub-node-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/></svg>
+          <article class="flow-step" data-flow-step>
+            <div class="flow-step-num" aria-hidden="true">02</div>
+            <div class="flow-step-body">
+              <h3>Queueing</h3>
+              <p>Sequential queue tickets are issued upon physical check-in at reception, resetting cleanly to #1 per
+                doctor session with live wait estimates.</p>
             </div>
-            <h3>Queueing</h3>
-            <p>Tickets issued at check-in reset cleanly per session.</p>
           </article>
 
-          <article class="hub-node" data-stagger>
-            <div class="hub-node-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <article class="flow-step" data-flow-step>
+            <div class="flow-step-num" aria-hidden="true">03</div>
+            <div class="flow-step-body">
+              <h3>Clinical</h3>
+              <p>Doctors record vitals, diagnoses, and lab requests while automatically cross-referencing patient
+                allergies before prescribing medicines.</p>
             </div>
-            <h3>Clinical</h3>
-            <p>Vitals, allergies, prescriptions, and lab requests.</p>
           </article>
 
-          <article class="hub-node" data-stagger>
-            <div class="hub-node-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+          <article class="flow-step" data-flow-step>
+            <div class="flow-step-num" aria-hidden="true">04</div>
+            <div class="flow-step-body">
+              <h3>Billing</h3>
+              <p>Itemized invoices lock historical service and supply prices at checkout, supporting discounts and Cash,
+                GCash, or Card payments.</p>
             </div>
-            <h3>Billing</h3>
-            <p>Locked item prices with Cash, GCash, or Card.</p>
           </article>
 
-          <article class="hub-node" data-stagger>
-            <div class="hub-node-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <article class="flow-step" data-flow-step>
+            <div class="flow-step-num" aria-hidden="true">05</div>
+            <div class="flow-step-body">
+              <h3>Inventory</h3>
+              <p>Every billed clinic supply records an immutable stock-out entry, decrements on-hand stock atomically,
+                and alerts admins on low stock.</p>
             </div>
-            <h3>Inventory</h3>
-            <p>Automatic stock-out ledger on billed supplies.</p>
           </article>
         </div>
       </div>
@@ -206,23 +231,30 @@
     <section class="card-section bento-card" id="services" aria-labelledby="bento-title" data-reveal>
       <div class="section-header">
         <h2 id="bento-title">Built for Predictable Clinic Visits</h2>
-        <p>Every tool is structured around how a real outpatient clinic runs—keeping reception calm, doctors informed, and patients updated.</p>
+        <p>Every tool is structured around how a real outpatient clinic runs.</p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-item bento-item--one" data-stagger>
+          <span class="bento-num" aria-hidden="true">01</span>
           <div class="bento-copy">
             <h3>Session-Based Scheduling</h3>
             <p>Doctors define daily sessions with strict capacity limits so slots never overbook or collide.</p>
           </div>
           <div class="bento-preview" aria-hidden="true">
-            <div class="preview-row">
-              <span>09:00 – 12:00</span>
-              <span class="slot-tag">11 / 15 booked</span>
+            <div class="preview-slot">
+              <div class="preview-row">
+                <span>09:00 – 12:00</span>
+                <strong>11 / 15 booked</strong>
+              </div>
+              <div class="capacity-track"><span class="capacity-fill" style="--fill: 73%"></span></div>
             </div>
-            <div class="preview-row">
-              <span>13:30 – 17:00</span>
-              <span class="slot-tag">6 / 12 booked</span>
+            <div class="preview-slot">
+              <div class="preview-row">
+                <span>13:30 – 17:00</span>
+                <strong>6 / 12 booked</strong>
+              </div>
+              <div class="capacity-track"><span class="capacity-fill" style="--fill: 50%"></span></div>
             </div>
             <div class="preview-row">
               <span>Duplicate Guard</span>
@@ -232,6 +264,7 @@
         </article>
 
         <article class="bento-item bento-item--two" data-stagger>
+          <span class="bento-num" aria-hidden="true">02</span>
           <div class="bento-copy">
             <h3>Live Queue Wait Estimates</h3>
             <p>Wait times update automatically from your queue position and the doctor’s average consultation pace.</p>
@@ -253,9 +286,11 @@
         </article>
 
         <article class="bento-item bento-item--three" data-stagger>
+          <span class="bento-num" aria-hidden="true">03</span>
           <div class="bento-copy">
             <h3>Connected Visit Records</h3>
-            <p>Consultations link vitals, patient allergies, prescriptions, lab orders, and checkout bills in one place.</p>
+            <p>Consultations link vitals, patient allergies, prescriptions, lab orders, and checkout bills in one place.
+            </p>
           </div>
           <div class="bento-preview" aria-hidden="true">
             <div class="preview-row">
@@ -268,7 +303,7 @@
             </div>
             <div class="preview-row">
               <span>Lab Request</span>
-              <span class="slot-tag">Completed</span>
+              <strong>Completed</strong>
             </div>
           </div>
         </article>
@@ -280,29 +315,22 @@
       <div class="metrics-grid">
         <article class="metric-item" data-stagger>
           <div class="metric-value">15 min</div>
-          <div class="metric-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
           <h3>Adaptive Consultation Pacing</h3>
           <p>Estimated wait times scale transparently using each doctor session’s average consultation minutes.</p>
         </article>
 
         <article class="metric-item" data-stagger>
           <div class="metric-value">100%</div>
-          <div class="metric-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
           <h3>Zero Double-Booking</h3>
-          <p>Composite session rules guarantee one active booking per patient per doctor session and strict max capacity.</p>
+          <p>Composite session rules guarantee one active booking per patient per doctor session and strict max
+            capacity.</p>
         </article>
 
         <article class="metric-item" data-stagger>
           <div class="metric-value">RA 10173</div>
-          <div class="metric-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
-          </div>
           <h3>Audit-Logged Privacy</h3>
-          <p>Every clinical, appointment, and billing update is recorded in the activity log for Data Privacy Act compliance.</p>
+          <p>Every clinical, appointment, and billing update is recorded in the activity log for Data Privacy Act
+            compliance.</p>
         </article>
       </div>
     </section>
@@ -311,42 +339,47 @@
     <section class="card-section faq-card" id="faq" aria-labelledby="faq-title" data-reveal>
       <div class="section-header">
         <h2 id="faq-title">Frequently Asked Questions</h2>
-        <p>Quick answers about booking slots, walk-in check-ins, and how clinic queue tickets work.</p>
+        <p>Everything you need to know about booking doctor sessions, walk-in check-ins, live queue tickets, and clinic records.</p>
       </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>How do I receive a queue ticket?</summary>
-          <p>Queue tickets are issued strictly upon physical check-in at reception. Once checked in, you receive the next sequential number for your doctor’s session.</p>
+          <summary>How do I book an appointment and receive a queue ticket?</summary>
+          <p>Choose a doctor and an open session on the Book Appointment page. Your slot is reserved immediately with strict capacity protection, and your sequential queue ticket is issued at reception the moment you physically check in.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Can walk-in patients still visit without an account?</summary>
-          <p>Yes. Receptionists can register walk-in patients directly at the desk without requiring an online login account and add them to an available session queue.</p>
+          <summary>Can walk-in patients still visit without an online account?</summary>
+          <p>Yes. Receptionists can register walk-in patients directly at the front desk without requiring a login account, assign them to an open doctor session, and issue a live queue ticket right away.</p>
         </details>
 
         <details class="faq-item">
           <summary>How is my estimated waiting time calculated?</summary>
-          <p>Wait time is computed from your live queue position minus one, multiplied by the doctor’s average consultation minutes for that session.</p>
+          <p>Estimated wait time is calculated dynamically as the number of checked-in patients ahead of you in the session multiplied by the doctor’s average consultation minutes, updating automatically as each visit completes.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Can I book more than one slot in the same session?</summary>
-          <p>No. To keep clinic sessions fair and accurate, iCarely prevents duplicate active bookings by the same patient within the same doctor session.</p>
+          <summary>Can I book more than one slot in the same doctor session?</summary>
+          <p>No. To prevent overbooking and keep schedules fair, iCarely enforces both a strict session capacity cap and a one-active-booking-per-patient rule for each doctor session.</p>
         </details>
 
         <details class="faq-item">
-          <summary>What payment methods are supported at checkout?</summary>
-          <p>Itemized bills support Cash, GCash, and Card payments, including senior citizen or PWD discounts and partial payments with reference tracking.</p>
+          <summary>How do patients, receptionists, doctors, and admins sign in?</summary>
+          <p>All clinic roles use the single unified Sign In page. Once your credentials are verified, iCarely automatically routes you to your dedicated workspace—Patient Portal, Reception Front Desk, Doctor Workspace, or Admin Dashboard.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How are prescriptions, allergies, and billing handled?</summary>
+          <p>Doctors review your recorded allergy history before issuing prescriptions or lab requests. At checkout, itemized bills lock service and supply prices, support discounts and Cash, GCash, or Card payments, and log every action for RA 10173 compliance.</p>
         </details>
       </div>
 
       <div class="cta-strip" data-stagger>
         <div>
           <h3>Ready to visit the clinic?</h3>
-          <p>Sign in with one shared portal for patients, receptionists, doctors, and administrators.</p>
+          <p>Book an open session online or sign in to access your iCarely workspace.</p>
         </div>
-        <a class="btn btn-light" href="#contact">Contact Reception</a>
+        <a class="btn btn-light" href="pages/login.html">Sign In</a>
       </div>
     </section>
   </main>
@@ -356,11 +389,11 @@
     <div class="footer-card" data-reveal>
       <div class="footer-grid">
         <div class="footer-about">
-          <a class="footer-brand" href="#home">
-            <img src="assets/icarely-symbol.svg" alt="" width="30" height="30">
-            <span>iCarely</span>
-          </a>
           <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+          <br>
+          <div class="footer-bottom">
+            <span>© 2026 iCarely Outpatient Clinic System.</span>
+          </div>
         </div>
 
         <div class="footer-col">
@@ -389,16 +422,11 @@
           </ul>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 iCarely Outpatient Clinic System.</span>
-        <span>Data Privacy Act of 2012 (RA 10173) Compliant</span>
-      </div>
-
       <div class="footer-wordmark" aria-hidden="true">
         <img src="assets/icarely-wordmark.svg" alt="">
       </div>
     </div>
   </footer>
 </body>
+
 </html>

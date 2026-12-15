@@ -82,6 +82,16 @@ let CLINIC_DOCTORS = [
 // Find a Doctor Page Logic
 // =============================================================================
 
+// Escapes dynamic text before injecting into HTML templates (XSS protection)
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Sends a request to /api/tidb and returns the rows from TiDB
 async function callApi(endpoint, params = {}) {
   const res = await fetch('/api/tidb', {
@@ -94,6 +104,21 @@ async function callApi(endpoint, params = {}) {
     throw new Error(json?.data?.result?.message || json?.error || 'Request failed');
   }
   return json?.data?.rows || [];
+}
+
+// Calls dedicated transactional JSON API routes (/api/appointments, /api/auth/login, etc.)
+async function callJsonApi(url, payload, method = 'POST') {
+  const res = await fetch(url, {
+    method,
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: method === 'GET' ? undefined : JSON.stringify(payload || {}),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json?.error || 'Request failed');
+  }
+  return json;
 }
 
 // Turns '2026-12-14' into 'Mon, Dec 14'
@@ -115,10 +140,13 @@ function getInitials(name) {
   return name.replace(/^Dr\.?\s*/i, '').split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 }
 
+let usingSampleData = false;
+
 // Gets doctors and sessions from TiDB and replaces the sample data
 async function loadClinicData() {
   try {
     const [doctors, schedules] = await Promise.all([callApi('doctors'), callApi('schedules')]);
+    usingSampleData = false;
     CLINIC_DOCTORS = doctors.map((doc) => ({
       doctor_id: Number(doc.doctor_id),
       full_name: doc.full_name,
@@ -129,7 +157,7 @@ async function loadClinicData() {
       sessions: schedules
         .filter((s) => Number(s.doctor_id) === Number(doc.doctor_id))
         .map((s) => ({
-          schedule_id: Number(s.schedule_id),  // mapping yung doctors sa schedules nila, naiiwan seched for this doctor mismo
+          schedule_id: Number(s.schedule_id),
           session_date: s.session_date,
           label: formatSessionLabel(s.session_date),
           start_time: formatTime(s.start_time),
@@ -140,15 +168,9 @@ async function loadClinicData() {
         })),
     }));
   } catch (err) {
+    usingSampleData = true;
     console.warn('Could not load from the database. Using sample data.', err);
   }
-}
-
-// Gets the latest booked count for one session
-async function fetchSessionCount(scheduleId) {
-  const rows = await callApi('schedules');
-  const row = rows.find((r) => Number(r.schedule_id) === Number(scheduleId));
-  return row ? Number(row.booked_count) : null;
 }
 
 function initDoctorsPage() {
@@ -159,6 +181,12 @@ function initDoctorsPage() {
   const pillsWrap = document.getElementById('spec-filters');
   const countEl = document.getElementById('doctor-count');
   let activeSpec = 'All';
+
+  // Pre-fill search input if navigated from the homepage Hero Quick Search (?q=...)
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (searchInput && initialQuery) {
+    searchInput.value = initialQuery;
+  }
 
   const specializations = ['All', ...new Set(CLINIC_DOCTORS.map((d) => d.specialization))];
 
@@ -182,7 +210,8 @@ function initDoctorsPage() {
     });
 
     if (countEl) {
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'doctor' : 'doctors'} available`;
+      const baseText = `${filtered.length} ${filtered.length === 1 ? 'doctor' : 'doctors'} available`;
+      countEl.textContent = usingSampleData ? `${baseText} (offline preview data)` : baseText;
     }
 
     if (!filtered.length) {
@@ -222,16 +251,16 @@ function initDoctorsPage() {
         return `
           <article class="doctor-card">
             <div class="doctor-top">
-              <div class="doctor-monogram" aria-hidden="true">${doc.initials}</div>
+              <div class="doctor-monogram" aria-hidden="true">${escapeHtml(doc.initials)}</div>
               <div>
-                <h3>${doc.full_name}</h3>
-                <div class="doctor-spec">${doc.specialization}</div>
+                <h3>${escapeHtml(doc.full_name)}</h3>
+                <div class="doctor-spec">${escapeHtml(doc.specialization)}</div>
               </div>
             </div>
 
             <div class="doctor-details">
-              <span class="meta-chip">License <strong>${doc.license_no}</strong></span>
-              <span class="meta-chip">Pace <strong>~${avgPace} min</strong></span>
+              <span class="meta-chip">License <strong>${escapeHtml(doc.license_no)}</strong></span>
+              <span class="meta-chip">Pace <strong>~${escapeHtml(avgPace)} min</strong></span>
             </div>
 
             <div class="doctor-sessions">${sessionsHtml}</div>
@@ -378,10 +407,10 @@ function initBookingPage() {
       return;
     }
 
-  // Save the booking in TiDB
+    // Save the booking atomically via POST /api/appointments (FOR UPDATE capacity & duplicate guard)
+    let bookedResult;
     try {
-      const before = await fetchSessionCount(selectedSession.schedule_id);
-      await callApi('appointments', { //daan muna sa api tibd, sends tuh don sa endpoint appointments sa tidb
+      bookedResult = await callJsonApi('/api/appointments', {
         full_name: fullName,
         birth_date: birthDate,
         sex,
@@ -390,29 +419,22 @@ function initBookingPage() {
         allergies: String(formData.get('allergies') || '').trim(),
         schedule_id: selectedSession.schedule_id,
       });
-      const after = await fetchSessionCount(selectedSession.schedule_id);
-      // If the count did not go up, the session was full
-      if (after === null || before === null || after <= before) {
-        feedbackEl.textContent = 'This session is already full. Please choose another session.';
-        feedbackEl.hidden = false;
-        return;
-      }
-      selectedSession.booked_count = after;
+      selectedSession.booked_count = Number(bookedResult.booked_count);
     } catch (err) {
-      feedbackEl.textContent = `Booking failed: ${err.message}`;
+      feedbackEl.textContent = err.message || 'Booking failed. Please try again.';
       feedbackEl.hidden = false;
       return;
     }
     recentBookings.add(duplicateKey);
     feedbackEl.hidden = true;
 
-    const refCode = `IC-${selectedSession.schedule_id}-${String(selectedSession.booked_count).padStart(2, '0')}`;
+    const refCode = `IC-${bookedResult.appointment_id || selectedSession.schedule_id}`;
     confirmSummaryEl.innerHTML = `
-      <div class="summary-row"><span>Reference</span><strong>${refCode}</strong></div>
-      <div class="summary-row"><span>Patient</span><strong>${fullName} (${sex}, ${birthDate})</strong></div>
-      <div class="summary-row"><span>Doctor</span><strong>${selectedDoctor.full_name}</strong></div>
-      <div class="summary-row"><span>Session</span><strong>${selectedSession.label} · ${selectedSession.start_time} – ${selectedSession.end_time}</strong></div>
-      <div class="summary-row"><span>Allergies</span><strong>${allergies}</strong></div>
+      <div class="summary-row"><span>Reference</span><strong>${escapeHtml(refCode)}</strong></div>
+      <div class="summary-row"><span>Patient</span><strong>${escapeHtml(fullName)} (${escapeHtml(sex)}, ${escapeHtml(birthDate)})</strong></div>
+      <div class="summary-row"><span>Doctor</span><strong>${escapeHtml(selectedDoctor.full_name)}</strong></div>
+      <div class="summary-row"><span>Session</span><strong>${escapeHtml(selectedSession.label)} · ${escapeHtml(selectedSession.start_time)} – ${escapeHtml(selectedSession.end_time)}</strong></div>
+      <div class="summary-row"><span>Allergies</span><strong>${escapeHtml(allergies)}</strong></div>
       <div class="summary-row"><span>Status</span><strong>Booked (Check in at reception for queue ticket)</strong></div>
     `;
 
@@ -475,21 +497,29 @@ function initLoginPage() {
     const password = passwordInput.value;
 
     try {
-      // Ask TiDB if the username and password match
-      const rows = await callApi('login', { identifier, password });
-      if (!rows.length) {
-        feedbackEl.classList.remove('is-success');
-        feedbackEl.textContent = 'Invalid username/email or password, or the account is inactive.';
+      const { user, redirectTo } = await callJsonApi('/api/auth/login', { identifier, password });
+      feedbackEl.classList.add('is-success');
+      feedbackEl.textContent = `Signed in as ${user.username} (${user.role}). Opening workspace...`;
+      feedbackEl.hidden = false;
+      const pageFile = (redirectTo || '').split('/').pop() || 'patient.html';
+      window.setTimeout(() => {
+        window.location.href = pageFile;
+      }, 450);
+    } catch (err) {
+      // Allow local static preview of role dashboards when /api/auth/login is unavailable (404)
+      const demo = DEMO_USERS.find((u) => u.username.toLowerCase() === identifier.toLowerCase() && u.password === password);
+      if (demo && /404|Failed to fetch|Request failed/i.test(err.message || '')) {
+        const localRoutes = { admin: 'admin.html', receptionist: 'reception.html', doctor: 'doctor.html', patient: 'patient.html' };
+        feedbackEl.classList.add('is-success');
+        feedbackEl.textContent = `Local preview mode — opening ${demo.role} workspace...`;
         feedbackEl.hidden = false;
+        window.setTimeout(() => {
+          window.location.href = localRoutes[demo.role] || 'patient.html';
+        }, 450);
         return;
       }
-      const user = rows[0];
-      feedbackEl.classList.add('is-success');
-      feedbackEl.textContent = `Signed in as ${user.username} (${user.role}).`;
-      feedbackEl.hidden = false;
-    } catch (err) {
       feedbackEl.classList.remove('is-success');
-      feedbackEl.textContent = `Sign in failed: ${err.message}`;
+      feedbackEl.textContent = err.message || 'Sign in failed.';
       feedbackEl.hidden = false;
     }
   });

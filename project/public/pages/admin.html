@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | iCarely</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body id="admin-root">
+  <header>
+    <nav aria-label="Admin navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="#users-section">Users</a></li>
+        <li><a href="#schedules-section">Schedules</a></li>
+        <li><a href="#inventory-section">Inventory</a></li>
+        <li><a href="#logs-section">Audit Logs</a></li>
+      </ul>
+      <button id="signout-btn" type="button" class="booking">Sign Out</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero & Clinic KPIs -->
+    <section class="dash-hero">
+      <div class="dash-hero-top">
+        <div>
+          <h1>Clinic <em>Administration</em></h1>
+          <p class="dash-hero-sub">Manage staff and doctor accounts, session capacities, clinical services, inventory stock movements, and RA 10173 audit logs.</p>
+        </div>
+        <div class="role-chips" aria-label="Quick workspace links">
+          <a class="btn btn-glass" href="reception.html">Reception View</a>
+          <a class="btn btn-glass" href="doctor.html">Doctor View</a>
+        </div>
+      </div>
+
+      <div id="dash-mode-banner" class="dash-mode-banner" hidden>
+        <span>Preview mode — connect Vercel + TiDB to load live data.</span>
+        <a class="btn-sm" href="login.html">Sign In</a>
+      </div>
+
+      <div id="admin-feedback" class="form-feedback" role="status" hidden></div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Registered Patients</div>
+          <div id="kpi-patients" class="kpi-value">—</div>
+          <div class="kpi-sub">Includes walk-ins</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Active Appointments</div>
+          <div id="kpi-appointments" class="kpi-value">—</div>
+          <div class="kpi-sub">Booked &amp; checked-in</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Revenue</div>
+          <div id="kpi-revenue" class="kpi-value">—</div>
+          <div class="kpi-sub">Recorded payments</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Low-Stock Items</div>
+          <div id="kpi-lowstock" class="kpi-value">—</div>
+          <div class="kpi-sub">At or below threshold</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Alerts + User Management -->
+    <section class="dash-section" id="users-section">
+      <div class="dash-section-head">
+        <h2>User &amp; Staff Management</h2>
+        <p>Provision accounts with salted scrypt passwords and control active access.</p>
+      </div>
+
+      <div class="dash-split">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Provision New Account</h3>
+          <form id="create-user-form" class="stack-form">
+            <div class="field">
+              <label for="new-username">Username</label>
+              <input id="new-username" name="username" type="text" placeholder="e.g. recep2" required>
+            </div>
+            <div class="field">
+              <label for="new-email">Email</label>
+              <input id="new-email" name="email" type="email" placeholder="staff@icarely.ph" required>
+            </div>
+            <div class="field">
+              <label for="new-password">Temporary Password</label>
+              <input id="new-password" name="password" type="password" minlength="6" placeholder="Min. 6 characters" required>
+            </div>
+            <div class="field">
+              <label for="new-user-role">Role</label>
+              <select id="new-user-role" name="role" required>
+                <option value="receptionist">Receptionist</option>
+                <option value="doctor">Doctor</option>
+                <option value="admin">Administrator</option>
+                <option value="patient">Patient</option>
+              </select>
+            </div>
+
+            <div id="doctor-extra-fields" class="stack-form" hidden>
+              <div class="field">
+                <label for="doc-fullname">Doctor Full Name</label>
+                <input id="doc-fullname" name="full_name" type="text" placeholder="Dr. Elena Santos">
+              </div>
+              <div class="field">
+                <label for="doc-spec">Specialization</label>
+                <input id="doc-spec" name="specialization" type="text" placeholder="General Medicine">
+              </div>
+              <div class="field">
+                <label for="doc-license">PRC License No.</label>
+                <input id="doc-license" name="license_no" type="text" placeholder="PRC-0148291">
+              </div>
+              <div class="field">
+                <label for="doc-contact">Contact No.</label>
+                <input id="doc-contact" name="contact_no" type="tel" placeholder="09170000000">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Doctor Schedules & Clinical Services -->
+    <section class="dash-section" id="schedules-section">
+      <div class="dash-section-head">
+        <h2>Session Schedules &amp; Services</h2>
+        <p>Define strict patient caps per session and manage clinic service pricing.</p>
+      </div>
+
+      <div class="dash-grid-2">
+        <div class="stack-form">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Window</th>
+                  <th>Slots</th>
+                  <th>Pace</th>
+                </tr>
+              </thead>
+              <tbody id="schedules-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3>Add Doctor Session</h3>
+            <form id="create-schedule-form" class="stack-form">
+              <div class="field">
+                <label for="sched-doctor">Doctor</label>
+                <select id="sched-doctor" name="doctor_id" required></select>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="sched-date">Session Date</label>
+                  <input id="sched-date" name="session_date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="sched-max">Max Patients</label>
+                  <input id="sched-max" name="max_patients" type="number" min="1" value="12" required>
+                </div>
+                <div class="field">
+                  <label for="sched-start">Start Time</label>
+                  <input id="sched-start" name="start_time" type="time" value="08:00" required>
+                </div>
+                <div class="field">
+                  <label for="sched-end">End Time</label>
+                  <input id="sched-end" name="end_time" type="time" value="12:00" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark">Save Session</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="stack-form">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Description</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="services-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3>Add Clinical Service</h3>
+            <form id="create-service-form" class="stack-form">
+              <div class="field">
+                <label for="svc-name">Service Name</label>
+                <input id="svc-name" name="service_name" type="text" placeholder="Urinalysis" required>
+              </div>
+              <div class="field">
+                <label for="svc-desc">Description</label>
+                <input id="svc-desc" name="description" type="text" placeholder="Routine laboratory test">
+              </div>
+              <div class="field">
+                <label for="svc-price">Price (PHP)</label>
+                <input id="svc-price" name="price" type="number" step="0.01" min="0" placeholder="250.00" required>
+              </div>
+              <button type="submit" class="btn btn-dark">Add Service</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Inventory, Stock Ledger & Alerts -->
+    <section class="dash-section" id="inventory-section">
+      <div class="dash-section-head">
+        <h2>Inventory &amp; Restock Alerts</h2>
+        <p>Track clinic stock levels and record immutable stock-in or adjustment transactions.</p>
+      </div>
+
+      <div class="dash-split">
+        <div class="stack-form">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>On Hand</th>
+                  <th>Unit Cost</th>
+                  <th>Storage</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h3>Clinic Notifications</h3>
+            <div id="admin-alerts" class="alert-list"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Record Stock Movement</h3>
+          <form id="stock-adjust-form" class="stack-form">
+            <div class="field">
+              <label for="stock-item">Inventory Item</label>
+              <select id="stock-item" name="item_id" required></select>
+            </div>
+            <div class="field">
+              <label for="stock-type">Transaction Type</label>
+              <select id="stock-type" name="txn_type" required>
+                <option value="stock-in">Stock-In (Supplier Delivery)</option>
+                <option value="adjustment">Manual Adjustment</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stock-supplier">Supplier</label>
+              <select id="stock-supplier" name="supplier_id"></select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="stock-qty">Quantity (+/-)</label>
+                <input id="stock-qty" name="quantity" type="number" placeholder="50" required>
+              </div>
+              <div class="field">
+                <label for="stock-expiry">Expiry Date</label>
+                <input id="stock-expiry" name="expiry_date" type="date">
+              </div>
+            </div>
+            <div class="field">
+              <label for="stock-remarks">Remarks</label>
+              <input id="stock-remarks" name="remarks" type="text" placeholder="Batch delivery or audit adjustment">
+            </div>
+            <button type="submit" class="btn btn-dark">Record Transaction</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RA 10173 Audit Activity Logs -->
+    <section class="dash-section" id="logs-section">
+      <div class="dash-section-head">
+        <h2>Activity Audit Log</h2>
+        <p>Immutable log of logins, bookings, check-ins, clinical records, and billing changes (RA 10173).</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Action</th>
+              <th>Table</th>
+              <th>Details</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
++      <div class="footer-grid">
+        <div class="footer-about">
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+          <br>
+          <div class="footer-bottom">
+            <span>© 2026 iCarely Outpatient Clinic System.</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

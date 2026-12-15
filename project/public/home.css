@@ -84,8 +84,17 @@ p {
 }
 
 .btn-dark:hover {
-  background: var(--primary);
+  background: #294b7b;
   transform: translateY(-1px);
+}
+
+.btn:hover {
+  box-shadow: 0 12px 26px rgba(20, 32, 56, 0.18);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(20, 32, 56, 0.14);
 }
 
 .btn-glass {
@@ -115,210 +124,359 @@ p {
 
 .hero-card {
   background:
-    radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.68), transparent 44%),
-    radial-gradient(circle at 22% 88%, rgba(166, 210, 252, 0.45), transparent 48%),
-    linear-gradient(150deg, #8fb0de 0%, #bdd4f2 46%, #edf3fb 100%);
+    linear-gradient(180deg, rgba(232, 241, 252, 0.56) 0%, rgba(214, 230, 248, 0.42) 52%, rgba(237, 244, 252, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1694327875815-d174bbb99415?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  padding: clamp(6rem, 10vw, 8rem) clamp(1.75rem, 6vw, 6rem) clamp(3.5rem, 7vw, 6rem);
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(6.5rem, 11vw, 8.5rem) clamp(1.75rem, 6vw, 6rem) clamp(5rem, 9vw, 7rem);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   min-height: 100svh;
+  isolation: isolate;
+}
+
+/* Per-word stagger reveal mask (extra descender + italic overhang clearance) */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.14em 0.26em 0.04em;
+  margin: -0.08em -0.14em -0.26em -0.04em;
+}
+
+.word-inner {
+  display: inline-block;
+}
+
+.hero-copy {
+  max-width: 52rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-copy h1 {
-  font-size: clamp(3rem, 5.8vw, 5.2rem);
-  line-height: 0.98;
-  color: #13223b;
+  font-size: clamp(3.5rem, 6.8vw, 6.2rem);
+  line-height: 1.04;
+  color: #10213d;
 }
 
 .hero-copy h1 em {
   font-style: italic;
-  color: #2f5489;
+  color: #2b4f85;
 }
 
 .hero-copy p {
   margin-top: 1.35rem;
-  max-width: 36ch;
-  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
-  color: #2c415e;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  color: #253b58;
   line-height: 1.65;
 }
 
+/* Frosted Quick Search Bar */
+.hero-search {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.45rem 0.42rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 14px 34px rgba(19, 34, 59, 0.09);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-search:focus-within {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 38px rgba(19, 34, 59, 0.14);
+}
+
+.hero-search svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.hero-search input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.hero-search input::placeholder {
+  color: #5b718c;
+}
+
+.hero-search .btn {
+  min-height: 40px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.84rem;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .hero-actions {
-  margin-top: 1.9rem;
+  margin-top: 1.35rem;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   align-items: center;
 }
 
-/* Hero Right: Floating Glass Queue Stage */
-.hero-visual {
-  position: relative;
-  min-height: clamp(21rem, 34vw, 27rem);
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-
-.hero-orb {
-  position: absolute;
-  width: clamp(15rem, 26vw, 22rem);
-  height: clamp(15rem, 26vw, 22rem);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(166, 210, 252, 0.12) 68%, transparent 100%);
-  z-index: -2;
-}
-
-.hero-emblem {
-  width: clamp(14rem, 26vw, 23rem);
-  height: auto;
-  opacity: 0.92;
-  filter: drop-shadow(0 28px 54px rgba(34, 62, 108, 0.16));
-  pointer-events: none;
-}
-
 /* ==========================================================================
-   2. Connected Clinic Flow Card (Hub & Spoke Diagram)
+   2. Connected Clinic Flow Card (Scroll-Driven Steps + Moving Arrow)
    ========================================================================== */
 
-.hub-diagram {
+.flow-timeline {
   position: relative;
-  max-width: 56rem;
+  max-width: 58rem;
+  width: 100%;
   margin: 0 auto;
-  padding-top: 0.5rem;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: stretch;
 }
 
-.hub-center {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto;
-  border-radius: 0.8rem;
+.flow-rail {
+  position: relative;
+  width: 6px;
+  justify-self: center;
+  border-radius: 999px;
+  background: #e5eef8;
+  margin-block: 1.5rem;
+}
+
+.flow-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #496ba2 0%, #142038 100%);
+  transition: height 0.12s linear;
+}
+
+.flow-arrow {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: var(--navy);
+  color: #ffffff;
   display: grid;
   place-items: center;
-  box-shadow: 0 14px 32px rgba(20, 32, 56, 0.22);
-  position: relative;
+  box-shadow: 0 12px 28px rgba(20, 32, 56, 0.28);
+  transition: top 0.14s ease-out;
   z-index: 2;
 }
 
-.hub-center img {
-  width: 34px;
-  height: 34px;
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.hub-nodes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.hub-node {
+.flow-step {
   background: #f5f9fe;
-  border-radius: 0.85rem;
-  padding: 1.35rem 1rem;
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 1rem;
+  padding: clamp(1.75rem, 3.2vw, 2.5rem) clamp(1.5rem, 3.5vw, 2.75rem);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.15rem, 2.5vw, 2rem);
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.hub-node:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(73, 107, 162, 0.1);
+.flow-step.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-.hub-node-icon {
-  width: 42px;
-  height: 42px;
-  margin: 0 auto 0.75rem;
-  border-radius: 0.6rem;
-  background: #ffffff;
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 14px rgba(20, 32, 56, 0.06);
+.flow-step.is-active {
+  background: linear-gradient(145deg, #edf4fc 0%, #ffffff 100%);
+  box-shadow: 0 18px 42px rgba(20, 38, 72, 0.08);
 }
 
-.hub-node h3 {
-  font-size: 0.95rem;
-  margin-bottom: 0.3rem;
+.flow-step-num {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  color: var(--accent);
+  min-width: 3.6rem;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
 }
 
-.hub-node p {
-  font-size: 0.8rem;
-  line-height: 1.45;
+.flow-step.is-active .flow-step-num {
+  color: var(--navy);
+}
+
+.flow-step-body h3 {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 0.55rem;
+}
+
+.flow-step-body p {
+  font-size: clamp(0.95rem, 1.25vw, 1.04rem);
+  line-height: 1.65;
+  max-width: 50ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-step {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ==========================================================================
-   3. Bento Feature Cards (3 Tall Curved Gradient Cards — No People)
+   3. Bento Feature Cards (Asymmetric Tonal Bento + Animated Micro-Visuals)
    ========================================================================== */
+
+.bento-card {
+  background:
+    linear-gradient(180deg, rgba(239, 245, 253, 0.72) 0%, rgba(235, 243, 252, 0.56) 52%, rgba(242, 247, 253, 0.76) 100%),
+    url("https://images.unsplash.com/photo-1694327875792-1203f32055a5?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
+}
 
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.25fr 1fr 1fr;
   gap: 1.25rem;
 }
 
 .bento-item {
   border-radius: 0.95rem;
-  padding: 1.65rem;
-  min-height: 21rem;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  min-height: 24rem;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.bento-item--one {
-  background: linear-gradient(160deg, #98b8e3 0%, #c9def6 55%, #edf4fc 100%);
+.bento-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(20, 38, 72, 0.12);
 }
 
-.bento-item--two {
-  background: linear-gradient(160deg, #87abdc 0%, #bdd5f3 52%, #e8f1fb 100%);
-}
-
-.bento-item--three {
-  background: linear-gradient(160deg, #799fd3 0%, #b5cff0 52%, #e5effb 100%);
+/* Huge editorial serif numeral backdrop */
+.bento-num {
+  position: absolute;
+  top: -0.9rem;
+  right: -0.45rem;
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: clamp(9rem, 15vw, 14rem);
+  line-height: 0.85;
+  color: var(--navy);
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
 }
 
 .bento-copy h3 {
   font-family: "Instrument Serif", "Baskerville", Georgia, serif;
-  font-size: 1.65rem;
+  font-size: clamp(1.7rem, 2.4vw, 2.05rem);
   font-weight: 400;
   color: var(--ink);
-  line-height: 1.15;
+  line-height: 1.12;
+  max-width: 14ch;
 }
 
 .bento-copy p {
-  margin-top: 0.5rem;
-  font-size: 0.88rem;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
   color: #2b4260;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .bento-preview {
-  margin-top: 1.5rem;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 0.75rem;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 12px 26px rgba(20, 38, 72, 0.08);
+  margin-top: 1.75rem;
+  padding-top: 0.5rem;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-item:hover .bento-preview {
+  transform: translateY(-4px);
+}
+
+.preview-slot + .preview-slot {
+  margin-top: 0.55rem;
+}
+
+.capacity-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  margin-top: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.capacity-fill {
+  display: block;
+  height: 100%;
+  width: var(--fill, 60%);
+  border-radius: 999px;
+  background: #496ba2;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-item.is-bars-active .capacity-fill {
+  transform: scaleX(1);
 }
 
 .preview-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   padding-block: 0.45rem;
 }
 
 .preview-row span {
+  font-family: "Instrument Serif", "Baskerville", Georgia, serif;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -327,33 +485,50 @@ p {
   font-weight: 600;
 }
 
-.slot-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  background: #e6f0fb;
-  color: var(--primary);
-}
-
 .mini-bars {
   display: flex;
   align-items: flex-end;
-  gap: 0.45rem;
-  height: 62px;
-  padding-top: 0.6rem;
+  gap: 0.5rem;
+  height: 76px;
+  padding-top: 0.75rem;
 }
 
 .mini-bars span {
   flex: 1;
   border-radius: 0.45rem;
-  background: linear-gradient(180deg, #496ba2, #a6d2fc);
-  opacity: 0.85;
+  background: #496ba2;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-item.is-bars-active .mini-bars span {
+  transform: scaleY(1);
+}
+
+.bento-item.is-bars-active .mini-bars span:nth-child(2) { transition-delay: 0.06s; }
+.bento-item.is-bars-active .mini-bars span:nth-child(3) { transition-delay: 0.12s; }
+.bento-item.is-bars-active .mini-bars span:nth-child(4) { transition-delay: 0.18s; }
+.bento-item.is-bars-active .mini-bars span:nth-child(5) { transition-delay: 0.24s; }
+.bento-item.is-bars-active .mini-bars span:nth-child(6) { transition-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .capacity-fill,
+  .mini-bars span {
+    transform: none;
+  }
 }
 
 /* ==========================================================================
    4. Clinic Metrics Curved Card
    ========================================================================== */
+
+.metrics-card {
+  background:
+    linear-gradient(110deg, rgba(12, 31, 59, 0.84), rgba(25, 55, 92, 0.69)),
+    url("https://images.unsplash.com/photo-1585854467604-cf2080ccef31?q=80&w=2073&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
+  color: #ffffff;
+}
 
 .metrics-grid {
   display: grid;
@@ -365,23 +540,21 @@ p {
   padding-top: 0.25rem;
 }
 
+.metrics-card .metric-value,
+.metrics-card .metric-item h3 {
+  color: #ffffff;
+}
+
+.metrics-card .metric-item p {
+  color: #e0ebf8;
+}
+
 .metric-value {
   font-family: "Instrument Serif", "Baskerville", Georgia, serif;
   font-size: clamp(2.6rem, 4.6vw, 3.8rem);
   line-height: 1;
   color: var(--ink);
   padding-bottom: 0.5rem;
-}
-
-.metric-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 0.75rem;
-  background: #f1f6fc;
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  margin: 1.1rem 0 0.75rem;
 }
 
 .metric-item h3 {
@@ -398,8 +571,15 @@ p {
    5. FAQ + Dark CTA Banner Curved Card
    ========================================================================== */
 
+.faq-card {
+  min-height: auto;
+  justify-content: flex-start;
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
+}
+
 .faq-list {
-  max-width: 46rem;
+  width: 100%;
+  max-width: 52rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -456,7 +636,8 @@ p {
 }
 
 .cta-strip {
-  max-width: 46rem;
+  width: 100%;
+  max-width: 52rem;
   margin: 1.75rem auto 0;
   background: linear-gradient(135deg, #13203b 0%, #243b66 100%);
   color: #ffffff;
@@ -489,10 +670,12 @@ footer.site-footer {
 }
 
 .footer-card {
-  background: linear-gradient(155deg, #111b33 0%, #192948 58%, #213760 100%);
+  position: relative;
+  isolation: isolate;
+  background: #0f1d35;
   color: #dce7f5;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
-  padding: clamp(4.5rem, 7vw, 6rem) clamp(1.75rem, 6vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(7rem, 12vh, 9rem) clamp(1.75rem, 6vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
   min-height: 100svh;
   width: 100%;
   display: flex;
@@ -501,6 +684,19 @@ footer.site-footer {
   gap: 2.5rem;
   box-shadow: 0 20px 50px rgba(17, 27, 51, 0.16);
   overflow: hidden;
+}
+
+.footer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 17, 34, 0.88) 0%, rgba(12, 26, 52, 0.56) 46%, rgba(15, 29, 53, 0.12) 100%),
+    url("https://images.unsplash.com/photo-1694327876207-15246f69b411?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover no-repeat;
+  opacity: 0.62;
+  filter: brightness(0.7);
+  pointer-events: none;
 }
 
 .footer-grid {
@@ -525,7 +721,7 @@ footer.site-footer {
 }
 
 .footer-about p {
-  margin-top: 0.9rem;
+  margin-top: 0;
   max-width: 30ch;
   font-size: 0.88rem;
   color: #aebfd8;
@@ -596,16 +792,6 @@ footer.site-footer {
    ========================================================================== */
 
 @media (max-width: 62rem) {
-  .hero-card {
-    grid-template-columns: 1fr;
-    text-align: left;
-  }
-
-  .hub-nodes {
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 1.5rem;
-  }
-
   .bento-grid,
   .metrics-grid {
     grid-template-columns: 1fr;
@@ -621,16 +807,22 @@ footer.site-footer {
     --radius-card: 0.8rem;
   }
 
-  .hub-nodes,
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .flow-timeline {
+    grid-template-columns: 2.25rem 1fr;
+    gap: 1rem;
   }
 
-  .hero-visual {
-    display: flex;
+  .flow-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .flow-step {
     flex-direction: column;
-    align-items: center;
-    min-height: auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
 
   .cta-strip {

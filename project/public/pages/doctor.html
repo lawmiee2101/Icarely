@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Dashboard | iCarely</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body id="doctor-root">
+  <header>
+    <nav aria-label="Doctor navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icarely-wordmark.svg" width="146" height="44" alt="iCarely home">
+      </a>
+      <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu</button>
+      <ul id="nav-links">
+        <li><a href="#doc-queue">Session Queue</a></li>
+        <li><a href="#doc-consult">Consultation</a></li>
+        <li><a href="#doc-history">Recent Visits</a></li>
+      </ul>
+      <button id="signout-btn" type="button" class="booking">Sign Out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="dash-hero">
+      <div class="dash-hero-top">
+        <div>
+          <h1><span id="doc-heading-name">Doctor</span> <em>Workspace</em></h1>
+          <p class="dash-hero-sub">Call checked-in patients, review allergy alerts, record vitals and diagnoses, and issue prescriptions or lab requests.</p>
+        </div>
+      </div>
+
+      <div id="dash-mode-banner" class="dash-mode-banner" hidden>
+        <span>Preview mode — sign in as a Doctor on Vercel to load &amp; save live consultations.</span>
+        <a class="btn-sm" href="login.html">Sign In</a>
+      </div>
+
+      <div id="doctor-feedback" class="form-feedback" role="status" hidden></div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Waiting in Queue</div>
+          <div id="kpi-doc-waiting" class="kpi-value">—</div>
+          <div class="kpi-sub">Ready to call</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Currently Serving</div>
+          <div id="kpi-doc-serving" class="kpi-value">—</div>
+          <div class="kpi-sub">In consultation room</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Consultations Logged</div>
+          <div id="kpi-doc-consults" class="kpi-value">—</div>
+          <div class="kpi-sub">Recent clinical records</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Allergy Guard</div>
+          <div class="kpi-value">Active</div>
+          <div class="kpi-sub">Displayed per patient</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Live Session Queue -->
+    <section class="dash-section" id="doc-queue">
+      <div class="dash-section-head">
+        <h2>Today’s Checked-In Queue</h2>
+        <p>Advance patients from waiting to serving, then mark done upon completion.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Queue</th>
+              <th>Patient</th>
+              <th>Allergies</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="doctor-queue-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Consultation + Prescription + Lab Request Form -->
+    <section class="dash-section" id="doc-consult">
+      <div class="dash-section-head">
+        <h2>Record Consultation &amp; Prescription</h2>
+        <p>Patient allergies are automatically surfaced before prescribing medication.</p>
+      </div>
+
+      <div id="allergy-banner" class="allergy-banner is-clear" role="status">
+        Select a queued patient below to view allergy safety alerts.
+      </div>
+
+      <form id="consultation-form" class="panel stack-form">
+        <div class="field">
+          <label for="consult-appt">Queued Appointment</label>
+          <select id="consult-appt" name="appointment_id" required></select>
+        </div>
+
+        <div class="field-grid">
+          <div class="field is-full">
+            <label for="chief-complaint">Chief Complaint</label>
+            <input id="chief-complaint" name="chief_complaint" type="text" placeholder="e.g. Persistent fever for 3 days" required>
+          </div>
+          <div class="field">
+            <label for="vitals-bp">Blood Pressure</label>
+            <input id="vitals-bp" name="blood_pressure" type="text" placeholder="120/80">
+          </div>
+          <div class="field">
+            <label for="vitals-temp">Temperature (°C)</label>
+            <input id="vitals-temp" name="temperature" type="number" step="0.1" placeholder="37.2">
+          </div>
+          <div class="field">
+            <label for="vitals-weight">Weight (kg)</label>
+            <input id="vitals-weight" name="weight_kg" type="number" step="0.1" placeholder="64.5">
+          </div>
+          <div class="field">
+            <label for="consult-diagnosis">Diagnosis</label>
+            <input id="consult-diagnosis" name="diagnosis" type="text" placeholder="Clinical diagnosis">
+          </div>
+          <div class="field is-full">
+            <label for="doctor-notes">Doctor Notes</label>
+            <textarea id="doctor-notes" name="doctor_notes" placeholder="Observations, clinical plan, follow-up notes"></textarea>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="rx-medicine">Prescribe Medicine (Optional)</label>
+            <select id="rx-medicine" name="medicine_id"></select>
+          </div>
+          <div class="field">
+            <label for="rx-dosage">Dosage</label>
+            <input id="rx-dosage" name="dosage" type="text" placeholder="1 tablet">
+          </div>
+          <div class="field">
+            <label for="rx-freq">Frequency</label>
+            <input id="rx-freq" name="frequency" type="text" placeholder="3 times a day">
+          </div>
+          <div class="field">
+            <label for="rx-days">Duration (days)</label>
+            <input id="rx-days" name="duration_days" type="number" min="1" value="3">
+          </div>
+          <div class="field">
+            <label for="rx-qty">Quantity</label>
+            <input id="rx-qty" name="quantity" type="number" min="1" value="9">
+          </div>
+          <div class="field">
+            <label for="lab-test">Order Lab Test (Optional)</label>
+            <input id="lab-test" name="lab_test_name" type="text" placeholder="e.g. CBC, Urinalysis">
+          </div>
+          <div class="field is-full">
+            <label for="rx-instructions">Prescription Instructions</label>
+            <input id="rx-instructions" name="rx_instructions" type="text" placeholder="Take after meals. Drink plenty of water.">
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-dark">Save Clinical Record</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Recent Consultations -->
+    <section class="dash-section" id="doc-history">
+      <div class="dash-section-head">
+        <h2>Recent Consultations</h2>
+        <p>Latest recorded visits from your outpatient sessions.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Chief Complaint</th>
+              <th>Vitals (BP / Temp)</th>
+              <th>Diagnosis</th>
+            </tr>
+          </thead>
+          <tbody id="doctor-consults-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
++      <div class="footer-grid">
+        <div class="footer-about">
+          <p>Web-based outpatient clinic appointment, real-time queue management, consultation, and billing system.</p>
+          <br>
+          <div class="footer-bottom">
+            <span>© 2026 iCarely Outpatient Clinic System.</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Website</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic Visits</h4>
+          <ul>
+            <li><a href="book.html">Book Appointment</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="../index.html#faq">Walk-In Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">
+        <img src="../assets/icarely-wordmark.svg" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
