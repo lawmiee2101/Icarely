@@ -63,7 +63,7 @@ async function callDataService(endpoint, method, params) {
   // url ng endpoint
   let url = `${base}/endpoint/${endpoint}`;
   // get sa url, post sa body
-  if (method === 'GET' && params) url += `?${new URLSearchParams(params)}`;
+ if (method === 'GET' && params && Object.keys(params).length) url += `?${new URLSearchParams(params)}`;
   const options = { method, headers: { 'Content-Type': 'application/json' } };
   if (method === 'POST') options.body = JSON.stringify(params || {});
 
