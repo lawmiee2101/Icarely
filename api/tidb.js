@@ -1,7 +1,7 @@
 // node tool for hashing
 const crypto = require('crypto');
 
-// The only endpoints the website can call, and their method
+// endpoints lang na pwede tawagin ng site
 const ALLOWED = {
   doctors: 'GET',
   schedules: 'GET',
@@ -9,7 +9,7 @@ const ALLOWED = {
   login: 'POST',
 };
 
-// Hashes text with MD5 or SHA-256, whichever TiDB asks for
+// hash, md5 or sha256 depende sa hingi ng tidb
 const hash = (algorithm, text) => {
   const type = /sha-?256/i.test(algorithm || '') ? 'sha256' : 'md5';
   return crypto.createHash(type).update(text).digest('hex');
@@ -25,16 +25,16 @@ function parseDigest(header) {
   return out;
 }
 
-// Builds the scrambled answer to TiDB's challenge
+// sagot sa challenge ng tidb
 function digestHeader(challenge, method, uri, user, pass) {
-  // Read TiDB's challenge (realm, nonce, qop, algorithm, opaque)
+  // basahin challenge
   const c = parseDigest(challenge);
   const algorithm = c.algorithm || 'MD5';
   const qop = (c.qop || '').split(',').map((q) => q.trim()).includes('auth') ? 'auth' : '';
   const nc = '00000001';
   const cnonce = crypto.randomBytes(8).toString('hex');
 
-  // Scramble the keys and the request the way TiDB asked
+  // scramble keys
   let ha1 = hash(algorithm, `${user}:${c.realm}:${pass}`);
   if (/-sess$/i.test(algorithm)) ha1 = hash(algorithm, `${ha1}:${c.nonce}:${cnonce}`);
   const ha2 = hash(algorithm, `${method}:${uri}`);
@@ -42,7 +42,7 @@ function digestHeader(challenge, method, uri, user, pass) {
     ? hash(algorithm, `${ha1}:${c.nonce}:${nc}:${cnonce}:${qop}:${ha2}`)
     : hash(algorithm, `${ha1}:${c.nonce}:${ha2}`);
 
-  // Build the answer TiDB expects
+  // buo ng sagot
   let h = `Digest username="${user}", realm="${c.realm}", nonce="${c.nonce}", uri="${uri}", response="${response}"`;
   if (c.algorithm) h += `, algorithm=${c.algorithm}`;
   if (qop) h += `, qop=${qop}, nc=${nc}, cnonce="${cnonce}"`;
@@ -50,61 +50,75 @@ function digestHeader(challenge, method, uri, user, pass) {
   return h;
 }
 
-// Calls a TiDB endpoint using the secret keys from .env.local
-async function callDataService(endpoint, method, params) {
-  // Read the keys and app URL from the environment
-  const base = process.env.TIDB_APP_URL;
-  const user = process.env.TIDB_PUBLIC_KEY;
-  const pass = process.env.TIDB_PRIVATE_KEY;
+// bakit nireject ng tidb
+let lastProblem = null;
 
-  // Build the full endpoint URL, e.g. .../endpoint/doctors
+// tawag sa tidb gamit keys
+async function callDataService(endpoint, method, params) {
+  // kunin keys, tanggal extra space
+  const base = (process.env.TIDB_APP_URL || '').trim();
+  const user = (process.env.TIDB_PUBLIC_KEY || '').trim();
+  const pass = (process.env.TIDB_PRIVATE_KEY || '').trim();
+
+  // url ng endpoint
   let url = `${base}/endpoint/${endpoint}`;
-  // GET sends values in the URL; POST sends them in the body
+  // get sa url, post sa body
   if (method === 'GET' && params) url += `?${new URLSearchParams(params)}`;
   const options = { method, headers: { 'Content-Type': 'application/json' } };
   if (method === 'POST') options.body = JSON.stringify(params || {});
 
-  // First knock: TiDB replies 401 with a one-time code
+  // first knock, 401 muna
   const first = await fetch(url, options);
   if (first.status !== 401) return first;
 
-  // Second try: answer the challenge with the scrambled keys
+  // second try may sagot na
   const challenge = first.headers.get('www-authenticate');
   const uri = new URL(url).pathname + new URL(url).search;
   options.headers.Authorization = digestHeader(challenge, method, uri, user, pass);
-  return fetch(url, options);
+  const second = await fetch(url, options);
+
+  // ayaw pa rin, save reason
+  if (second.status === 401) {
+    lastProblem = { challenge: challenge || 'none', publicKeyLength: user.length, privateKeyLength: pass.length };
+  }
+  return second;
 }
 
-// Vercel runs this function on every request to /api/tidb
+// tatakbo every /api/tidb
 module.exports = async (req, res) => {
-      if (req.method === 'GET') {
-        res.status(200).json({
-         ok: true,
-        hasUrl: Boolean(process.env.TIDB_APP_URL),
-        hasPublicKey: Boolean(process.env.TIDB_PUBLIC_KEY),
-        hasPrivateKey: Boolean(process.env.TIDB_PRIVATE_KEY),
+  // check kung may keys
+  if (req.method === 'GET') {
+    res.status(200).json({
+      ok: true,
+      hasUrl: Boolean(process.env.TIDB_APP_URL),
+      hasPublicKey: Boolean(process.env.TIDB_PUBLIC_KEY),
+      hasPrivateKey: Boolean(process.env.TIDB_PRIVATE_KEY),
     });
     return;
   }
-  
-  // Read which endpoint and values the website sent
+
+  // kunin endpoint at values
   const { endpoint, params } = req.body || {};
-  // Look up the method; undefined if the endpoint is not allowed
   const method = ALLOWED[endpoint];
 
-  // Block any endpoint that is not in the list
+  // block pag wala sa list
   if (!method) {
     res.status(400).json({ error: 'Unknown endpoint' });
     return;
   }
 
   try {
-    // Ask TiDB and pass its answer back to the website
     const r = await callDataService(endpoint, method, params);
+    // pakita bakit nireject
+    if (r.status === 401) {
+      res.status(401).json({ error: 'TiDB rejected the keys', problem: lastProblem });
+      return;
+    }
+    // pasa sagot ng tidb sa site
     const text = await r.text();
     res.status(r.status).setHeader('Content-Type', 'application/json').send(text);
   } catch (err) {
-    // Something broke (e.g. missing keys or no internet)
+    // may sira
     res.status(500).json({ error: err.message });
   }
 };
