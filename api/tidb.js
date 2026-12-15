@@ -9,8 +9,11 @@ const ALLOWED = {
   login: 'POST',
 };
 
-// Turns text into an MD5 code (used to scramble the keys)
-const md5 = (text) => crypto.createHash('md5').update(text).digest('hex');
+// Hashes text with MD5 or SHA-256, whichever TiDB asks for
+const hash = (algorithm, text) => {
+  const type = /sha-?256/i.test(algorithm || '') ? 'sha256' : 'md5';
+  return crypto.createHash(type).update(text).digest('hex');
+};
 
 //kunin reply ng tidb, kunyare may 
 function parseDigest(header) {
@@ -24,13 +27,25 @@ function parseDigest(header) {
 
 // Builds the scrambled answer to TiDB's challenge
 function digestHeader(challenge, method, uri, user, pass) {
+  // Read TiDB's challenge (realm, nonce, qop, algorithm, opaque)
   const c = parseDigest(challenge);
+  const algorithm = c.algorithm || 'MD5';
+  const qop = (c.qop || '').split(',').map((q) => q.trim()).includes('auth') ? 'auth' : '';
   const nc = '00000001';
   const cnonce = crypto.randomBytes(8).toString('hex');
-  const ha1 = md5(`${user}:${c.realm}:${pass}`);
-  const ha2 = md5(`${method}:${uri}`);
-  const response = md5(`${ha1}:${c.nonce}:${nc}:${cnonce}:auth:${ha2}`);
-  let h = `Digest username="${user}", realm="${c.realm}", nonce="${c.nonce}", uri="${uri}", response="${response}", qop=auth, nc=${nc}, cnonce="${cnonce}"`;
+
+  // Scramble the keys and the request the way TiDB asked
+  let ha1 = hash(algorithm, `${user}:${c.realm}:${pass}`);
+  if (/-sess$/i.test(algorithm)) ha1 = hash(algorithm, `${ha1}:${c.nonce}:${cnonce}`);
+  const ha2 = hash(algorithm, `${method}:${uri}`);
+  const response = qop
+    ? hash(algorithm, `${ha1}:${c.nonce}:${nc}:${cnonce}:${qop}:${ha2}`)
+    : hash(algorithm, `${ha1}:${c.nonce}:${ha2}`);
+
+  // Build the answer TiDB expects
+  let h = `Digest username="${user}", realm="${c.realm}", nonce="${c.nonce}", uri="${uri}", response="${response}"`;
+  if (c.algorithm) h += `, algorithm=${c.algorithm}`;
+  if (qop) h += `, qop=${qop}, nc=${nc}, cnonce="${cnonce}"`;
   if (c.opaque) h += `, opaque="${c.opaque}"`;
   return h;
 }
@@ -62,6 +77,16 @@ async function callDataService(endpoint, method, params) {
 
 // Vercel runs this function on every request to /api/tidb
 module.exports = async (req, res) => {
+      if (req.method === 'GET') {
+        res.status(200).json({
+         ok: true,
+        hasUrl: Boolean(process.env.TIDB_APP_URL),
+        hasPublicKey: Boolean(process.env.TIDB_PUBLIC_KEY),
+        hasPrivateKey: Boolean(process.env.TIDB_PRIVATE_KEY),
+    });
+    return;
+  }
+  
   // Read which endpoint and values the website sent
   const { endpoint, params } = req.body || {};
   // Look up the method; undefined if the endpoint is not allowed
