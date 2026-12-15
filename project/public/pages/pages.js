@@ -3,7 +3,7 @@
 // Structured directly from DOCTOR_TABLE & SCHEDULE_TABLE in schema.sql
 // =============================================================================
 
-const CLINIC_DOCTORS = [
+let CLINIC_DOCTORS = [
   {
     doctor_id: 1,
     full_name: 'Dr. Elena Santos',
@@ -81,6 +81,76 @@ const CLINIC_DOCTORS = [
 // =============================================================================
 // Find a Doctor Page Logic
 // =============================================================================
+
+// Sends a request to /api/tidb and returns the rows from TiDB
+async function callApi(endpoint, params = {}) {
+  const res = await fetch('/api/tidb', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint, params }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json?.data?.result?.message || json?.error || 'Request failed');
+  }
+  return json?.data?.rows || [];
+}
+
+// Turns '2026-12-14' into 'Mon, Dec 14'
+function formatSessionLabel(dateStr) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+// Turns '13:00:00' into '01:00 PM'
+function formatTime(timeStr) {
+  const [h, m] = String(timeStr).split(':').map(Number);
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 || 12;
+  return `${String(hour12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+}
+
+// Turns 'Dr. Maria Cruz' into 'MC'
+function getInitials(name) {
+  return name.replace(/^Dr\.?\s*/i, '').split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+}
+
+// Gets doctors and sessions from TiDB and replaces the sample data
+async function loadClinicData() {
+  try {
+    const [doctors, schedules] = await Promise.all([callApi('doctors'), callApi('schedules')]);
+    CLINIC_DOCTORS = doctors.map((doc) => ({
+      doctor_id: Number(doc.doctor_id),
+      full_name: doc.full_name,
+      initials: getInitials(doc.full_name),
+      specialization: doc.specialization,
+      license_no: doc.license_no,
+      contact_no: doc.contact_no,
+      sessions: schedules
+        .filter((s) => Number(s.doctor_id) === Number(doc.doctor_id))
+        .map((s) => ({
+          schedule_id: Number(s.schedule_id),  // mapping yung doctors sa schedules nila, naiiwan seched for this doctor mismo
+          session_date: s.session_date,
+          label: formatSessionLabel(s.session_date),
+          start_time: formatTime(s.start_time),
+          end_time: formatTime(s.end_time),
+          max_patients: Number(s.max_patients),
+          booked_count: Number(s.booked_count),
+          avg_consult_minutes: Number(s.avg_consult_minutes),
+        })),
+    }));
+  } catch (err) {
+    console.warn('Could not load from the database. Using sample data.', err);
+  }
+}
+
+// Gets the latest booked count for one session
+async function fetchSessionCount(scheduleId) {
+  const rows = await callApi('schedules');
+  const row = rows.find((r) => Number(r.schedule_id) === Number(scheduleId));
+  return row ? Number(row.booked_count) : null;
+}
+
 function initDoctorsPage() {
   const grid = document.getElementById('doctor-grid');
   if (!grid) return;
@@ -286,7 +356,7 @@ function initBookingPage() {
     if (feedbackEl) feedbackEl.hidden = true;
   });
 
-  form.addEventListener('submit', (event) => {
+ form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!selectedSession) {
       feedbackEl.textContent = 'Please select an available doctor session before booking.';
@@ -308,8 +378,31 @@ function initBookingPage() {
       return;
     }
 
-    // Reserve slot locally (preview until backend API is wired)
-    selectedSession.booked_count += 1;
+  // Save the booking in TiDB
+    try {
+      const before = await fetchSessionCount(selectedSession.schedule_id);
+      await callApi('appointments', { //daan muna sa api tibd, sends tuh don sa endpoint appointments sa tidb
+        full_name: fullName,
+        birth_date: birthDate,
+        sex,
+        contact_no: contactNo,
+        address: String(formData.get('address') || '').trim(),
+        allergies: String(formData.get('allergies') || '').trim(),
+        schedule_id: selectedSession.schedule_id,
+      });
+      const after = await fetchSessionCount(selectedSession.schedule_id);
+      // If the count did not go up, the session was full
+      if (after === null || before === null || after <= before) {
+        feedbackEl.textContent = 'This session is already full. Please choose another session.';
+        feedbackEl.hidden = false;
+        return;
+      }
+      selectedSession.booked_count = after;
+    } catch (err) {
+      feedbackEl.textContent = `Booking failed: ${err.message}`;
+      feedbackEl.hidden = false;
+      return;
+    }
     recentBookings.add(duplicateKey);
     feedbackEl.hidden = true;
 
@@ -342,10 +435,10 @@ function initBookingPage() {
 // Matches USER_TABLE (username, email, password_hash, role, account_status)
 // =============================================================================
 const DEMO_USERS = [
-  { username: 'patient.juan', email: 'juan@icarely.clinic', password: 'password123', role: 'patient', name: 'Juan Dela Cruz', status: 'active', route: 'Patient Dashboard' },
-  { username: 'staff.ana', email: 'ana.reception@icarely.clinic', password: 'password123', role: 'receptionist', name: 'Ana Morales', status: 'active', route: 'Receptionist Dashboard' },
-  { username: 'dr.santos', email: 'elena.santos@icarely.clinic', password: 'password123', role: 'doctor', name: 'Dr. Elena Santos', status: 'active', route: 'Doctor Dashboard' },
-  { username: 'admin.icarely', email: 'admin@icarely.clinic', password: 'password123', role: 'admin', name: 'Clinic Administrator', status: 'active', route: 'Admin Dashboard' },
+  { username: 'pat1', password: 'password123', role: 'patient' },
+  { username: 'recep1', password: 'password123', role: 'receptionist' },
+  { username: 'doc1', password: 'password123', role: 'doctor' },
+  { username: 'admin1', password: 'password123', role: 'admin' },
 ];
 
 function initLoginPage() {
@@ -376,35 +469,38 @@ function initLoginPage() {
     });
   });
 
-  form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const id = identifierInput.value.trim().toLowerCase();
-    const pass = passwordInput.value;
+    const identifier = identifierInput.value.trim();
+    const password = passwordInput.value;
 
-    const matched = DEMO_USERS.find(
-      (u) => (u.username.toLowerCase() === id || u.email.toLowerCase() === id) && u.password === pass
-    );
-
-    if (!matched) {
-      feedbackEl.classList.remove('is-success');
-      feedbackEl.textContent = 'Invalid username/email or password. Try one of the role presets below to preview.';
+    try {
+      // Ask TiDB if the username and password match
+      const rows = await callApi('login', { identifier, password });
+      if (!rows.length) {
+        feedbackEl.classList.remove('is-success');
+        feedbackEl.textContent = 'Invalid username/email or password, or the account is inactive.';
+        feedbackEl.hidden = false;
+        return;
+      }
+      const user = rows[0];
+      feedbackEl.classList.add('is-success');
+      feedbackEl.textContent = `Signed in as ${user.username} (${user.role}).`;
       feedbackEl.hidden = false;
-      return;
-    }
-
-    if (matched.status !== 'active') {
+    } catch (err) {
       feedbackEl.classList.remove('is-success');
-      feedbackEl.textContent = 'This account is inactive. Please contact the clinic administrator.';
+      feedbackEl.textContent = `Sign in failed: ${err.message}`;
       feedbackEl.hidden = false;
-      return;
     }
-
-    feedbackEl.classList.add('is-success');
-    feedbackEl.textContent = `Signed in as ${matched.name} (${matched.role}) — ready to route to ${matched.route}.`;
-    feedbackEl.hidden = false;
   });
 }
 
-initDoctorsPage();
-initBookingPage();
-initLoginPage();
+// Load doctors and sessions from TiDB first, then start the pages
+(async () => {
+  if (document.getElementById('doctor-grid') || document.getElementById('booking-form')) {
+    await loadClinicData();
+  }
+  initDoctorsPage();
+  initBookingPage();
+  initLoginPage();
+})();
