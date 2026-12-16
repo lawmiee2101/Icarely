@@ -41,6 +41,8 @@ function getPool() {
 async function withTransaction(callback) {
   const conn = await getPool().getConnection();
   try {
+    // basahin lagi yung latest na data para walang doble na queue number
+    await conn.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
     await conn.beginTransaction();
     const result = await callback(conn);
     await conn.commit();

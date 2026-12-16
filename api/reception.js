@@ -101,18 +101,40 @@ module.exports = async (req, res) => {
           throw httpError(409, 'Selected session is full.');
         }
 
-        const [pat] = await conn.execute(
-          `INSERT INTO PATIENT_TABLE (user_id, full_name, birth_date, sex, contact_no, address, allergies)
-           VALUES (NULL, ?, ?, ?, ?, ?, ?)`,
-          [fullName, birthDate, sex, contactNo, address, allergies]
+        // hanapin muna kung may existing na patient para di madoble
+        const [existing] = await conn.execute(
+          `SELECT patient_id FROM PATIENT_TABLE
+           WHERE LOWER(TRIM(full_name)) = LOWER(?) AND birth_date = ? AND TRIM(contact_no) = ?
+           LIMIT 1`,
+          [fullName, birthDate, contactNo]
         );
-        const patientId = Number(pat.insertId);
 
-        const [appt] = await conn.execute(
-          `INSERT INTO APPOINTMENT_TABLE (schedule_id, patient_id, status) VALUES (?, ?, 'checked-in')`,
-          [scheduleId, patientId]
-        );
-        const appointmentId = Number(appt.insertId);
+        let patientId;
+        if (existing.length) {
+          patientId = Number(existing[0].patient_id);
+        } else {
+          const [pat] = await conn.execute(
+            `INSERT INTO PATIENT_TABLE (user_id, full_name, birth_date, sex, contact_no, address, allergies)
+             VALUES (NULL, ?, ?, ?, ?, ?, ?)`,
+            [fullName, birthDate, sex, contactNo, address, allergies]
+          );
+          patientId = Number(pat.insertId);
+        }
+
+        // block pag naka-book na siya sa same session
+        let appointmentId;
+        try {
+          const [appt] = await conn.execute(
+            `INSERT INTO APPOINTMENT_TABLE (schedule_id, patient_id, status) VALUES (?, ?, 'checked-in')`,
+            [scheduleId, patientId]
+          );
+          appointmentId = Number(appt.insertId);
+        } catch (err) {
+          if (err && err.code === 'ER_DUP_ENTRY') {
+            throw httpError(409, 'This patient already has a booking for this session.');
+          }
+          throw err;
+        }
 
         const [qStats] = await conn.execute(
           `SELECT COALESCE(MAX(q.queue_no), 0) + 1 AS next_q
